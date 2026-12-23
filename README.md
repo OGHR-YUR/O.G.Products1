@@ -87,14 +87,19 @@ The on-site reservation form requires the buyer’s full name, email, and phone 
 
 ## Add a photo
 
-1. Put the image in the repo, for example `images/nespresso-creatista-pro.jpg`.
-2. Add an `"image"` field on that item:
+1. Save a local JPEG in `assets/products/`, named after the item id, for example `assets/products/nespresso-creatista-pro.jpg`.
+2. Point the item at that local file. Do not hotlink an outside image URL.
 
 ```json
-"image": "images/nespresso-creatista-pro.jpg"
+"image": "assets/products/nespresso-creatista-pro.jpg",
+"alt": "Breville Nespresso Creatista Pro espresso machine in Black Truffle",
+"imageFit": "contain"
 ```
 
-If `image` is missing or empty, the card shows a category-styled placeholder instead.
+- `alt` is the image description shown to screen readers.
+- Use `"imageFit": "contain"` for white-background product shots, or for tall photos that should not be cropped.
+- Use `"imageFit": "cover"` for full-bleed lifestyle photos.
+- If `image` is missing or empty, the card shows a category-styled placeholder instead.
 
 ## Preview locally
 

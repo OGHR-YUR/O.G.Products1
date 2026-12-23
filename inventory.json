@@ -27,7 +27,10 @@
       "shippingAvailable": true,
       "fedexShippingPrice": 28.99,
       "weightLbs": 14.7,
-      "dimensionsIn": "19x16x11"
+      "dimensionsIn": "19x16x11",
+      "image": "assets/products/nespresso-creatista-pro.jpg",
+      "alt": "Breville Nespresso Creatista Pro espresso machine in Black Truffle",
+      "imageFit": "contain"
     },
     {
       "id": "yitamotor-silverado-bed-cover",
@@ -49,7 +52,10 @@
       "shippingAvailable": false,
       "fedexShippingPrice": null,
       "weightLbs": 68.3,
-      "dimensionsIn": "65x26x8"
+      "dimensionsIn": "65x26x8",
+      "image": "assets/products/yitamotor-silverado-bed-cover.jpg",
+      "alt": "Silver Chevy Silverado with a black YITAMOTOR hard tri-fold tonneau cover",
+      "imageFit": "contain"
     },
     {
       "id": "freestanding-acrylic-tub-55",
@@ -71,7 +77,10 @@
       "shippingAvailable": false,
       "fedexShippingPrice": null,
       "weightLbs": null,
-      "dimensionsIn": null
+      "dimensionsIn": null,
+      "image": "assets/products/freestanding-acrylic-tub-55.jpg",
+      "alt": "White freestanding acrylic soaking tub filled with water in a bathroom",
+      "imageFit": "cover"
     },
     {
       "id": "amorho-60x40-led-mirror",
@@ -94,7 +103,10 @@
       "shippingAvailable": false,
       "fedexShippingPrice": null,
       "weightLbs": null,
-      "dimensionsIn": null
+      "dimensionsIn": null,
+      "image": "assets/products/amorho-60x40-led-mirror.jpg",
+      "alt": "Large Amorho 60 x 40 inch LED bathroom mirror with black frame and front and back lighting over a double vanity",
+      "imageFit": "cover"
     },
     {
       "id": "coway-airmega-ap-1512nw",
@@ -116,7 +128,10 @@
       "shippingAvailable": true,
       "fedexShippingPrice": 30.99,
       "weightLbs": 12.3,
-      "dimensionsIn": "20x19x11"
+      "dimensionsIn": "20x19x11",
+      "image": "assets/products/coway-airmega-ap-1512nw.jpg",
+      "alt": "White Coway Airmega Mighty2 AP-1512N(W) air purifier",
+      "imageFit": "contain"
     },
     {
       "id": "bmw-5-series-suspension-kit",
@@ -138,7 +153,10 @@
       "shippingAvailable": true,
       "fedexShippingPrice": 33.99,
       "weightLbs": 25,
-      "dimensionsIn": "20x12x8"
+      "dimensionsIn": "20x12x8",
+      "image": "assets/products/bmw-5-series-suspension-kit.jpg",
+      "alt": "Rockplanet BMW 5 Series suspension kit with control arms, tie rods, and sway bar links",
+      "imageFit": "contain"
     },
     {
       "id": "bose-bass-module-500",
@@ -156,7 +174,10 @@
       "shippingAvailable": true,
       "fedexShippingPrice": 22.99,
       "weightLbs": 11,
-      "dimensionsIn": "13x13x13"
+      "dimensionsIn": "13x13x13",
+      "image": "assets/products/bose-bass-module-500.jpg",
+      "alt": "Black Bose Bass Module 500 wireless subwoofer",
+      "imageFit": "contain"
     },
     {
       "id": "general-merchandise-drop",
@@ -174,7 +195,10 @@
       "shippingAvailable": false,
       "fedexShippingPrice": null,
       "weightLbs": null,
-      "dimensionsIn": null
+      "dimensionsIn": null,
+      "image": "assets/products/general-merchandise-drop.jpg",
+      "alt": "Pallet stacked with boxed general merchandise in a warehouse",
+      "imageFit": "cover"
     },
     {
       "id": "tvs-parts-repair",
@@ -192,7 +216,10 @@
       "shippingAvailable": false,
       "fedexShippingPrice": null,
       "weightLbs": null,
-      "dimensionsIn": null
+      "dimensionsIn": null,
+      "image": "assets/products/tvs-parts-repair.jpg",
+      "alt": "Pallet stacked with boxed flat-screen TVs in a warehouse",
+      "imageFit": "contain"
     }
   ]
 }

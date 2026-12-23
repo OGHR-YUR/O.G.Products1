@@ -138,7 +138,9 @@
   function mediaHtml(item) {
     var image = item.image && String(item.image).trim();
     if (image) {
-      return '<div class="item-media"><span class="status-badge ' + statusClass(item.status) + '">' + esc(item.status) + '</span><img src="' + esc(image) + '" alt="' + esc(item.title) + '" loading="lazy"></div>';
+      var fit = item.imageFit === "cover" ? "cover" : "contain";
+      var alt = item.alt && String(item.alt).trim() ? item.alt : item.title;
+      return '<div class="item-media is-' + fit + '"><span class="status-badge ' + statusClass(item.status) + '">' + esc(item.status) + '</span><img src="' + esc(image) + '" alt="' + esc(alt) + '" loading="lazy"></div>';
     }
     var style = categoryStyle(item.category);
     return '<div class="item-media"><span class="status-badge ' + statusClass(item.status) + '">' + esc(item.status) + '</span><div class="ph ' + style.cls + '" role="img" aria-label="' + esc(item.category) + ' placeholder">' + style.icon() + '<span class="ph-label">' + esc(item.category) + "</span></div></div>";
