@@ -1,0 +1,144 @@
+{
+  "brand": {
+    "name": "O.G.Products",
+    "tagline": "Local Salt Lake City Deals & Inventory",
+    "location": "Salt Lake City / Kearns, Utah",
+    "email": "ogproductions385@gmail.com",
+    "pickupNote": "Local pickup in the Salt Lake Valley (Salt Lake City / Midvale / Kearns). Message or reserve an item to arrange pickup or ask about shipping."
+  },
+  "items": [
+    {
+      "id": "nespresso-creatista-pro",
+      "title": "Nespresso Creatista Pro Espresso Machine",
+      "price": 600,
+      "priceLabel": "$600",
+      "status": "Available",
+      "category": "Home & Kitchen",
+      "condition": "Open Box / Inspect at Pickup",
+      "pickup": "Local pickup — Salt Lake City / Midvale, UT",
+      "description": "High-end Nespresso Creatista Pro stainless steel espresso machine with built-in steam wand and touchscreen controls.",
+      "links": {
+        "facebook": "https://www.facebook.com/marketplace/item/1737138274671543/",
+        "ksl": "https://classifieds.ksl.com/listing/82703609",
+        "offerup": "https://offerup.com/item/detail/7a2dc652-562c-3c40-a08f-ac8bde5643d2"
+      }
+    },
+    {
+      "id": "yitamotor-silverado-bed-cover",
+      "title": "YITAMOTOR Tri-Fold Silverado Bed Cover",
+      "price": 550,
+      "priceLabel": "$550",
+      "status": "Available",
+      "category": "Automotive",
+      "condition": "New / Open Box",
+      "pickup": "Local pickup — Salt Lake City / Midvale, UT",
+      "description": "YITAMOTOR tri-fold tonneau bed cover for Chevy Silverado.",
+      "links": {
+        "facebook": "https://www.facebook.com/marketplace/item/1495003182816059/",
+        "ksl": "https://classifieds.ksl.com/listing/82703605",
+        "offerup": "https://offerup.com/item/detail/1450e7da-4952-31d6-9a23-549b19ad02a6"
+      }
+    },
+    {
+      "id": "freestanding-acrylic-tub-55",
+      "title": "55 x 27.5 in. Freestanding Acrylic Tub",
+      "price": 449,
+      "priceLabel": "$449",
+      "status": "Available",
+      "category": "Home & Bath",
+      "condition": "New / Open Box",
+      "pickup": "Local pickup — Salt Lake City, UT",
+      "description": "Modern 55 by 27.5 inch freestanding acrylic soaking tub.",
+      "links": {
+        "facebook": "https://www.facebook.com/marketplace/item/1881977939893428/",
+        "ksl": "https://classifieds.ksl.com/listing/82703666",
+        "offerup": "https://offerup.com/item/detail/c3b04f2e-70a1-3b81-9bbb-b6200d641234"
+      }
+    },
+    {
+      "id": "amorho-60x40-led-mirror",
+      "title": "60 x 40 in. Amorho LED Bathroom Mirror",
+      "price": 250,
+      "priceLabel": "$250 OBO",
+      "status": "Available",
+      "category": "Home & Bath",
+      "condition": "New",
+      "pickup": "Local pickup — Salt Lake City, UT",
+      "description": "Large 60x40 inch Amorho LED mirror with separate front-lit and backlit controls.",
+      "links": {
+        "facebook": "https://www.facebook.com/marketplace/item/1155335353873930/",
+        "ksl": "https://classifieds.ksl.com/listing/82686452",
+        "ebay": "https://www.ebay.com/itm/377734348280",
+        "offerup": "https://offerup.com/item/detail/f425a116-32f4-368d-b794-96e756e0bc34"
+      }
+    },
+    {
+      "id": "coway-airmega-ap-1512nw",
+      "title": "Coway Airmega AP-1512N(W) Air Purifier",
+      "price": 219,
+      "priceLabel": "$219",
+      "status": "Available",
+      "category": "Home & Appliances",
+      "condition": "New / Open Box",
+      "pickup": "Local pickup — Salt Lake City, UT",
+      "description": "Coway Airmega AP-1512N(W) HEPA air purifier for clean indoor air.",
+      "links": {
+        "facebook": "https://www.facebook.com/marketplace/item/29494328003561918/",
+        "ksl": "https://classifieds.ksl.com/listing/82703651",
+        "offerup": "https://offerup.com/item/detail/b1ead22c-acc2-3e26-98f0-6b6bca732c0e"
+      }
+    },
+    {
+      "id": "bmw-5-series-suspension-kit",
+      "title": "BMW 5 Series Suspension Kit (Rockplanet RP-SAK842-166-AM)",
+      "price": 159,
+      "priceLabel": "$159",
+      "status": "Available",
+      "category": "Automotive",
+      "condition": "New / Open Box",
+      "pickup": "Local pickup — Salt Lake City, UT",
+      "description": "Complete BMW 5 Series control arms and tie rods suspension kit (Rockplanet RP-SAK842-166-AM).",
+      "links": {
+        "facebook": "https://www.facebook.com/marketplace/item/1645120500263018/",
+        "ksl": "https://classifieds.ksl.com/listing/82703662",
+        "offerup": "https://offerup.com/item/detail/04b6e4ac-4910-3ed7-bf97-0b908929b3d2"
+      }
+    },
+    {
+      "id": "bose-bass-module-500",
+      "title": "Bose Bass Module 500 Wireless Subwoofer",
+      "price": null,
+      "priceLabel": "Message for Price",
+      "status": "Just Arrived",
+      "category": "Electronics & Audio",
+      "condition": "Open Box (minor cosmetic wear, power cord included)",
+      "pickup": "Local pickup — Salt Lake City, UT",
+      "description": "Compact Bose Bass Module 500 wireless subwoofer. Just arrived — message to reserve or ask about pricing.",
+      "links": {}
+    },
+    {
+      "id": "general-merchandise-drop",
+      "title": "New General Merchandise Drop",
+      "price": null,
+      "priceLabel": "Coming Soon",
+      "status": "Coming Soon",
+      "category": "General Merchandise",
+      "condition": "Mixed — being unboxed & inspected",
+      "pickup": "Local pickup — Salt Lake City, UT",
+      "description": "Fresh pallet of general merchandise just picked up. Individual items and photos are being uploaded soon.",
+      "links": {}
+    },
+    {
+      "id": "tvs-parts-repair",
+      "title": "Assorted TVs (Parts & Repair)",
+      "price": null,
+      "priceLabel": "Message for Price",
+      "status": "Coming Soon",
+      "category": "Electronics & Audio",
+      "condition": "As-Is / Damaged — Parts & Repair",
+      "pickup": "Local pickup — Salt Lake City, UT",
+      "description": "Assorted TVs available as-is for parts or repair. Reach out if you're looking for specific models or boards.",
+      "links": {}
+    }
+  ]
+}
