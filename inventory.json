@@ -178,48 +178,6 @@
       "image": "assets/products/bose-bass-module-500.jpg",
       "alt": "Black Bose Bass Module 500 wireless subwoofer",
       "imageFit": "contain"
-    },
-    {
-      "id": "general-merchandise-drop",
-      "title": "New General Merchandise Drop",
-      "price": null,
-      "priceLabel": "Coming Soon",
-      "status": "Coming Soon",
-      "category": "General Merchandise",
-      "condition": "Mixed — being unboxed & inspected",
-      "pickup": "Local pickup — Salt Lake City, UT",
-      "description": "Fresh pallet of general merchandise just picked up. Individual items and photos are being uploaded soon.",
-      "links": {},
-      "stripePaymentLink": "",
-      "retailPrice": null,
-      "shippingAvailable": false,
-      "fedexShippingPrice": null,
-      "weightLbs": null,
-      "dimensionsIn": null,
-      "image": "assets/products/general-merchandise-drop.jpg",
-      "alt": "Pallet stacked with boxed general merchandise in a warehouse",
-      "imageFit": "cover"
-    },
-    {
-      "id": "tvs-parts-repair",
-      "title": "Assorted TVs (Parts & Repair)",
-      "price": null,
-      "priceLabel": "Message for Price",
-      "status": "Coming Soon",
-      "category": "Electronics & Audio",
-      "condition": "As-Is / Damaged — Parts & Repair",
-      "pickup": "Local pickup — Salt Lake City, UT",
-      "description": "Assorted TVs available as-is for parts or repair. Reach out if you're looking for specific models or boards.",
-      "links": {},
-      "stripePaymentLink": "",
-      "retailPrice": null,
-      "shippingAvailable": false,
-      "fedexShippingPrice": null,
-      "weightLbs": null,
-      "dimensionsIn": null,
-      "image": "assets/products/tvs-parts-repair.jpg",
-      "alt": "Pallet stacked with boxed flat-screen TVs in a warehouse",
-      "imageFit": "contain"
     }
   ]
 }
