@@ -113,7 +113,7 @@
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h13v10H3z"/><path d="M16 10h4l1 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>
           <h3>FedEx, buyer pays</h3>
-          <p>If an item is marked shippable, FedEx shipping is available and the buyer pays the FedEx rate. Oversized pieces stay local pickup only unless marked shippable.</p>
+          <p>If an item is marked shippable, the card shows that item’s own FedEx Ground rate. The buyer pays that rate. Oversized pieces stay local pickup only.</p>
         </div>
       </div>
     </div>
@@ -169,7 +169,7 @@
     <p><strong data-reserve-title></strong></p>
     <p class="muted">Price: <span data-reserve-price></span> · Status: <span data-reserve-status></span></p>
     <p class="muted" data-reserve-fulfillment></p>
-    <p>Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays FedEx shipping rates, added at Stripe checkout or quoted by ZIP code.</p>
+    <p data-reserve-policy>Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays that item’s FedEx Ground rate, added at Stripe checkout or quoted by ZIP code.</p>
     <p class="notice">Stripe checkout also collects the buyer’s name, email, phone number, and shipping address for order and delivery updates.</p>
     <form class="form reserve-form" id="reserve-form">
       <div class="field"><label for="reserve-name">Full Name</label><input id="reserve-name" name="fullName" type="text" autocomplete="name" required></div>

@@ -21,7 +21,7 @@ Plain HTML, CSS, and JavaScript. No build step. The catalog lives in `inventory.
 
 1. Open `inventory.json`.
 2. Copy one existing item object inside `"items"`.
-3. Give it a unique `"id"` and update the title, price, `priceLabel`, `retailPrice`, status, category, condition, pickup, description, links, `stripePaymentLink`, `shippingAvailable`, and `fedexShippingPrice`.
+3. Give it a unique `"id"` and update the title, price, `priceLabel`, `retailPrice`, status, category, condition, pickup, description, links, `stripePaymentLink`, `shippingAvailable`, `fedexShippingPrice`, `weightLbs`, and `dimensionsIn`.
 4. Save the file and commit. The site reads the new item automatically.
 
 Use these status values so the badges and filters stay consistent:
@@ -56,15 +56,18 @@ When both `retailPrice` and `price` are numbers and `retailPrice` is greater tha
 Every item includes:
 
 ```json
-"shippingAvailable": false,
-"fedexShippingPrice": null
+"shippingAvailable": true,
+"fedexShippingPrice": 28.99,
+"weightLbs": 14.7,
+"dimensionsIn": "19x16x11"
 ```
 
-- `shippingAvailable: true` shows `Local Pickup (SLC) · FedEx Ground available — buyer pays FedEx shipping`.
-- If `fedexShippingPrice` is a number, the card also shows `+ $XX FedEx shipping`.
-- `shippingAvailable: false` shows `Local Pickup Only — Salt Lake Valley`. Use this for oversized items such as the acrylic tub and 60x40 mirror.
+- `weightLbs` is the packed weight in pounds. `dimensionsIn` is the box size in inches, written as `LxWxH`.
+- Set `fedexShippingPrice` from that item’s own FedEx Ground quote. Do not reuse one flat rate for every item.
+- `shippingAvailable: true` with a price shows `+ $28.99 FedEx Ground · Free Local Pickup`.
+- `shippingAvailable: false` shows `Local Pickup Only — Salt Lake Valley`. Use this for oversized items such as the acrylic tub, 60x40 mirror, and 65-inch bed cover.
 
-Leave `fedexShippingPrice` as `null` until a real FedEx rate is known. Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays FedEx shipping rates, added at Stripe checkout or quoted by ZIP code.
+Leave `fedexShippingPrice`, `weightLbs`, or `dimensionsIn` as `null` until they are known. Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays that item’s FedEx Ground rate.
 
 ## Add a Stripe Payment Link
 

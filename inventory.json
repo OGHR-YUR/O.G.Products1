@@ -25,7 +25,9 @@
       "stripePaymentLink": "https://buy.stripe.com/bJe28tdcz0Hx0851zr5Vu03",
       "retailPrice": 849.99,
       "shippingAvailable": true,
-      "fedexShippingPrice": 24.99
+      "fedexShippingPrice": 28.99,
+      "weightLbs": 14.7,
+      "dimensionsIn": "19x16x11"
     },
     {
       "id": "yitamotor-silverado-bed-cover",
@@ -44,8 +46,10 @@
       },
       "stripePaymentLink": "https://buy.stripe.com/3cI3cx7Sfcqf4ol91T5Vu04",
       "retailPrice": 459.99,
-      "shippingAvailable": true,
-      "fedexShippingPrice": 79.99
+      "shippingAvailable": false,
+      "fedexShippingPrice": null,
+      "weightLbs": 68.3,
+      "dimensionsIn": "65x26x8"
     },
     {
       "id": "freestanding-acrylic-tub-55",
@@ -65,7 +69,9 @@
       "stripePaymentLink": "https://buy.stripe.com/dRmfZj7Sf89Z6wtgul5Vu05",
       "retailPrice": 846.99,
       "shippingAvailable": false,
-      "fedexShippingPrice": null
+      "fedexShippingPrice": null,
+      "weightLbs": null,
+      "dimensionsIn": null
     },
     {
       "id": "amorho-60x40-led-mirror",
@@ -86,7 +92,9 @@
       "stripePaymentLink": "https://buy.stripe.com/9B6aEZ7Sf89Z8EBgul5Vu06",
       "retailPrice": 399.99,
       "shippingAvailable": false,
-      "fedexShippingPrice": null
+      "fedexShippingPrice": null,
+      "weightLbs": null,
+      "dimensionsIn": null
     },
     {
       "id": "coway-airmega-ap-1512nw",
@@ -106,7 +114,9 @@
       "stripePaymentLink": "https://buy.stripe.com/28EeVfa0n3TJ3kh2Dv5Vu07",
       "retailPrice": 269.99,
       "shippingAvailable": true,
-      "fedexShippingPrice": 24.99
+      "fedexShippingPrice": 30.99,
+      "weightLbs": 12.3,
+      "dimensionsIn": "20x19x11"
     },
     {
       "id": "bmw-5-series-suspension-kit",
@@ -126,7 +136,9 @@
       "stripePaymentLink": "https://buy.stripe.com/7sY14pdczbmbdYV7XP5Vu08",
       "retailPrice": 319.99,
       "shippingAvailable": true,
-      "fedexShippingPrice": 24.99
+      "fedexShippingPrice": 33.99,
+      "weightLbs": 25,
+      "dimensionsIn": "20x12x8"
     },
     {
       "id": "bose-bass-module-500",
@@ -142,7 +154,9 @@
       "stripePaymentLink": "",
       "retailPrice": 549,
       "shippingAvailable": true,
-      "fedexShippingPrice": 24.99
+      "fedexShippingPrice": 22.99,
+      "weightLbs": 11,
+      "dimensionsIn": "13x13x13"
     },
     {
       "id": "general-merchandise-drop",
@@ -158,7 +172,9 @@
       "stripePaymentLink": "",
       "retailPrice": null,
       "shippingAvailable": false,
-      "fedexShippingPrice": null
+      "fedexShippingPrice": null,
+      "weightLbs": null,
+      "dimensionsIn": null
     },
     {
       "id": "tvs-parts-repair",
@@ -174,7 +190,9 @@
       "stripePaymentLink": "",
       "retailPrice": null,
       "shippingAvailable": false,
-      "fedexShippingPrice": null
+      "fedexShippingPrice": null,
+      "weightLbs": null,
+      "dimensionsIn": null
     }
   ]
 }

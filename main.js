@@ -93,11 +93,10 @@
 
   function fulfillmentText(item) {
     if (item.shippingAvailable === true) {
-      var line = "Local Pickup (SLC) · FedEx Ground available — buyer pays FedEx shipping";
       if (item.fedexShippingPrice != null && item.fedexShippingPrice !== "" && isFinite(Number(item.fedexShippingPrice))) {
-        line += " · + " + money(item.fedexShippingPrice) + " FedEx shipping";
+        return "+ " + money(item.fedexShippingPrice) + " FedEx Ground · Free Local Pickup";
       }
-      return line;
+      return "FedEx Ground available · Free Local Pickup";
     }
     return "Local Pickup Only — Salt Lake Valley";
   }
@@ -301,6 +300,12 @@
     dialog.querySelector("[data-reserve-status]").textContent = item.status;
     var fulfillment = dialog.querySelector("[data-reserve-fulfillment]");
     if (fulfillment) fulfillment.textContent = fulfillmentText(item);
+    var policy = dialog.querySelector("[data-reserve-policy]");
+    if (policy) {
+      policy.textContent = item.shippingAvailable === true
+        ? "Local pickup is free in the Salt Lake Valley. If you choose FedEx Ground, you pay this item’s shipping rate" + (item.fedexShippingPrice != null && isFinite(Number(item.fedexShippingPrice)) ? " of " + money(item.fedexShippingPrice) : "") + "."
+        : "This item is local pickup only in the Salt Lake Valley. Local pickup is free.";
+    }
     if (form) {
       form.reset();
       var fedexChoice = form.querySelector("[data-fedex-choice]");
