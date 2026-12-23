@@ -45,6 +45,8 @@ Every item includes `retailPrice`. Use a verified MSRP or regular retail price, 
 
 When both `retailPrice` and `price` are numbers and `retailPrice` is greater than `price`, the card shows the retail price struck through, **Our Price**, and a savings pill such as `Save $249.99 (29% off)`. If `retailPrice` is less than or equal to `price`, the card shows the retail reference without a savings pill.
 
+Every card also shows a labeled **Condition** row from the item’s `condition` field, so quality is visible at a glance.
+
 ```json
 "price": 600,
 "priceLabel": "$600",

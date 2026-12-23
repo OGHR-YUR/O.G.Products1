@@ -414,6 +414,29 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
   flex-wrap: wrap;
   gap: .4rem;
 }
+.condition-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .7rem;
+  background: #242a1a;
+  border: 1px solid #3d4a28;
+  border-radius: 12px;
+  padding: .55rem .75rem;
+}
+.condition-label {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.condition-value {
+  font-size: .92rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+}
 .meta-tag {
   font-size: .72rem;
   font-weight: 700;

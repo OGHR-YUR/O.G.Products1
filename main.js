@@ -171,6 +171,17 @@
     return '<div class="item-actions">' + buyHtml + '<button class="' + reserveClass + '" type="button" data-id="' + esc(item.id) + '">Reserve / Ask About Item</button></div>';
   }
 
+  function conditionHtml(item) {
+    var condition = item && item.condition != null ? String(item.condition).trim() : "";
+    if (!condition) return "";
+    return (
+      '<div class="condition-row">' +
+        '<span class="condition-label">Condition</span>' +
+        '<span class="condition-value">' + esc(condition) + "</span>" +
+      "</div>"
+    );
+  }
+
   function priceHtml(item) {
     var deal = retailComparison(item);
     if (deal) {
@@ -200,7 +211,8 @@
         mediaHtml(item) +
         '<div class="item-body">' +
           '<div class="item-top"><h3>' + esc(item.title) + "</h3>" + priceHtml(item) + "</div>" +
-          '<div class="meta-row"><span class="meta-tag">' + esc(item.category) + '</span><span class="meta-tag">' + esc(item.condition) + "</span></div>" +
+          '<div class="meta-row"><span class="meta-tag">' + esc(item.category) + "</span></div>" +
+          conditionHtml(item) +
           "<p>" + esc(item.description) + "</p>" +
           '<div class="pickup-line">' + esc(item.pickup) + "</div>" +
           '<div class="' + shipClass + '">' + esc(fulfillmentText(item)) + "</div>" +
@@ -300,6 +312,8 @@
     dialog.querySelector("[data-reserve-title]").textContent = item.title;
     dialog.querySelector("[data-reserve-price]").textContent = item.priceLabel;
     dialog.querySelector("[data-reserve-status]").textContent = item.status;
+    var reserveCondition = dialog.querySelector("[data-reserve-condition]");
+    if (reserveCondition) reserveCondition.textContent = item.condition || "";
     var fulfillment = dialog.querySelector("[data-reserve-fulfillment]");
     if (fulfillment) fulfillment.textContent = fulfillmentText(item);
     var policy = dialog.querySelector("[data-reserve-policy]");

@@ -14,7 +14,7 @@
       "priceLabel": "$600",
       "status": "Available",
       "category": "Home & Kitchen",
-      "condition": "Open Box / Inspect at Pickup",
+      "condition": "Open Box — Inspect at Pickup",
       "pickup": "Local pickup — Salt Lake City / Midvale, UT",
       "description": "High-end Nespresso Creatista Pro stainless steel espresso machine with built-in steam wand and touchscreen controls.",
       "links": {
@@ -35,8 +35,8 @@
     {
       "id": "yitamotor-silverado-bed-cover",
       "title": "YITAMOTOR Tri-Fold Silverado Bed Cover",
-      "price": 550,
-      "priceLabel": "$550",
+      "price": 380,
+      "priceLabel": "$380",
       "status": "Available",
       "category": "Automotive",
       "condition": "New / Open Box",
@@ -47,7 +47,7 @@
         "ksl": "https://classifieds.ksl.com/listing/82703605",
         "offerup": "https://offerup.com/item/detail/1450e7da-4952-31d6-9a23-549b19ad02a6"
       },
-      "stripePaymentLink": "https://buy.stripe.com/3cI3cx7Sfcqf4ol91T5Vu04",
+      "stripePaymentLink": "https://buy.stripe.com/14AdRb2xVcqf2gd7XP5Vu09",
       "retailPrice": 459.99,
       "shippingAvailable": false,
       "fedexShippingPrice": null,
@@ -89,7 +89,7 @@
       "priceLabel": "$250 OBO",
       "status": "Available",
       "category": "Home & Bath",
-      "condition": "New",
+      "condition": "Brand New",
       "pickup": "Local pickup — Salt Lake City, UT",
       "description": "Large 60x40 inch Amorho LED mirror with separate front-lit and backlit controls.",
       "links": {
@@ -165,7 +165,7 @@
       "priceLabel": "Message for Price",
       "status": "Just Arrived",
       "category": "Electronics & Audio",
-      "condition": "Open Box (minor cosmetic wear, power cord included)",
+      "condition": "Open Box — Minor Cosmetic Wear (Power Cord Included)",
       "pickup": "Local pickup — Salt Lake City, UT",
       "description": "Compact Bose Bass Module 500 wireless subwoofer. Just arrived — message to reserve or ask about pricing.",
       "links": {},
