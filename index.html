@@ -93,26 +93,27 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Local pickup</span>
-          <h2 id="pickup-title">How Pickup Works</h2>
+          <span class="eyebrow">Checkout &amp; pickup</span>
+          <h2 id="pickup-title">How Pickup &amp; Checkout Works</h2>
         </div>
       </div>
+      <p class="muted">Buyers can pay securely online with Stripe or buy through Facebook Marketplace, KSL Classifieds, OfferUp, or eBay, then arrange local pickup in the Salt Lake Valley. Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays FedEx shipping rates, added at Stripe checkout or quoted by ZIP code.</p>
       <p class="muted" data-pickup-note>Local pickup in the Salt Lake Valley (Salt Lake City / Midvale / Kearns). Message or reserve an item to arrange pickup or ask about shipping.</p>
       <div class="grid grid-3">
         <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-          <h3>Salt Lake Valley</h3>
-          <p>Pickup is local in Salt Lake City, Midvale, and Kearns. The listing shows the pickup area for each item.</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+          <h3>Pay with Stripe</h3>
+          <p>When a Buy Now button is on an item, checkout opens a secure Stripe Payment Link in a new tab. Stripe checkout collects the buyer’s name, email, phone number, and shipping address for order and delivery updates. If the item ships, FedEx is added at checkout or quoted by ZIP code.</p>
         </div>
         <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 8l8 6 8-6"/></svg>
-          <h3>Message to hold</h3>
-          <p>Use Reserve / Ask About Item, or email <a data-email href="mailto:ogproductions385@gmail.com">ogproductions385@gmail.com</a>, to hold an item or ask a question.</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <h3>Free local pickup</h3>
+          <p>Local pickup is free in the Salt Lake Valley, including Salt Lake City, Midvale, and Kearns. The listing shows the pickup area for each item.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h13v10H3z"/><path d="M16 10h4l1 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>
-          <h3>Ask about shipping</h3>
-          <p>Most items are local pickup. If you need shipping, send a message and we’ll talk through what works for that piece.</p>
+          <h3>FedEx, buyer pays</h3>
+          <p>If an item is marked shippable, FedEx shipping is available and the buyer pays the FedEx rate. Oversized pieces stay local pickup only unless marked shippable.</p>
         </div>
       </div>
     </div>
@@ -123,7 +124,7 @@
       <div class="cta-band">
         <div>
           <h2 id="cta-title">See something you want?</h2>
-          <p>Reserve it, ask a question, or check a live marketplace listing. Fresh drops get added as they land.</p>
+          <p>Pay with Stripe when Buy Now is available, reserve it by email, or check a live marketplace listing. Fresh drops get added as they land.</p>
         </div>
         <a class="btn btn-primary" href="contact.html">Contact O.G.Products</a>
       </div>
@@ -167,11 +168,37 @@
     <h2 id="reserve-heading">Reserve / Ask About Item</h2>
     <p><strong data-reserve-title></strong></p>
     <p class="muted">Price: <span data-reserve-price></span> · Status: <span data-reserve-status></span></p>
-    <p>This opens an email to O.G.Products with the item title and price already filled in. You can add pickup timing or questions before sending.</p>
-    <div class="modal-actions">
-      <a class="btn btn-primary" data-reserve-mailto href="mailto:ogproductions385@gmail.com">Open email inquiry</a>
-      <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
-    </div>
+    <p class="muted" data-reserve-fulfillment></p>
+    <p>Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays FedEx shipping rates, added at Stripe checkout or quoted by ZIP code.</p>
+    <p class="notice">Stripe checkout also collects the buyer’s name, email, phone number, and shipping address for order and delivery updates.</p>
+    <form class="form reserve-form" id="reserve-form">
+      <div class="field"><label for="reserve-name">Full Name</label><input id="reserve-name" name="fullName" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="reserve-email">Email</label><input id="reserve-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="reserve-phone">Phone Number</label><input id="reserve-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <fieldset class="field fulfillment-choice">
+        <legend>Fulfillment</legend>
+        <label class="choice"><input type="radio" name="fulfillment" value="pickup" checked> Local Pickup</label>
+        <label class="choice" data-fedex-choice hidden><input type="radio" name="fulfillment" value="fedex"> FedEx Shipping</label>
+      </fieldset>
+      <div class="field" id="reserve-pickup-fields">
+        <label for="reserve-pickup-preference">Pickup preference</label>
+        <input id="reserve-pickup-preference" name="pickupPreference" type="text" placeholder="Preferred day, time, or Salt Lake Valley pickup area" required>
+      </div>
+      <div id="reserve-ship-fields" hidden>
+        <div class="field"><label for="reserve-street">Shipping Address</label><input id="reserve-street" name="shipStreet" type="text" autocomplete="street-address" placeholder="Street address"></div>
+        <div class="field"><label for="reserve-city">City</label><input id="reserve-city" name="shipCity" type="text" autocomplete="address-level2"></div>
+        <div class="field-row">
+          <div class="field"><label for="reserve-state">State</label><input id="reserve-state" name="shipState" type="text" autocomplete="address-level1"></div>
+          <div class="field"><label for="reserve-zip">ZIP Code</label><input id="reserve-zip" name="shipZip" type="text" autocomplete="postal-code" inputmode="numeric"></div>
+        </div>
+      </div>
+      <div class="field"><label for="reserve-message">Message <span class="muted">(optional)</span></label><textarea id="reserve-message" name="message" placeholder="Questions about condition, pickup, or shipping."></textarea></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="submit">Send reservation inquiry</button>
+        <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+      </div>
+      <p class="form-status" id="reserve-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </dialog>
 </body>

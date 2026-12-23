@@ -52,8 +52,10 @@
   <section>
     <div class="wrap grid grid-2" style="gap:2rem;align-items:start">
       <form class="form" id="contact-form">
-        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+        <p class="notice">Stripe checkout also collects the buyer’s name, email, phone number, and shipping address for order and delivery updates.</p>
+        <div class="field"><label for="name">Full Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
         <div class="field"><label for="topic">Topic</label>
           <select id="topic" name="topic">
             <option>Reserve an item</option>
@@ -63,6 +65,23 @@
             <option>Other</option>
           </select>
         </div>
+        <fieldset class="field fulfillment-choice">
+          <legend>Fulfillment</legend>
+          <label class="choice"><input type="radio" name="fulfillment" value="pickup" checked> Local Pickup</label>
+          <label class="choice"><input type="radio" name="fulfillment" value="fedex"> FedEx Shipping</label>
+        </fieldset>
+        <div class="field" id="contact-pickup-fields">
+          <label for="pickupPreference">Pickup preference</label>
+          <input id="pickupPreference" name="pickupPreference" type="text" placeholder="Preferred day, time, or Salt Lake Valley pickup area" required>
+        </div>
+        <div id="contact-ship-fields" hidden>
+          <div class="field"><label for="shipStreet">Shipping Address</label><input id="shipStreet" name="shipStreet" type="text" autocomplete="street-address" placeholder="Street address"></div>
+          <div class="field"><label for="shipCity">City</label><input id="shipCity" name="shipCity" type="text" autocomplete="address-level2"></div>
+          <div class="field-row">
+            <div class="field"><label for="shipState">State</label><input id="shipState" name="shipState" type="text" autocomplete="address-level1"></div>
+            <div class="field"><label for="shipZip">ZIP Code</label><input id="shipZip" name="shipZip" type="text" autocomplete="postal-code" inputmode="numeric"></div>
+          </div>
+        </div>
         <div class="field"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Include the item name if you already have one in mind."></textarea></div>
         <button class="btn btn-primary" type="submit">Open email to send</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -71,7 +90,8 @@
         <ul class="contact-list">
           <li data-email><strong>Email</strong><a href="mailto:ogproductions385@gmail.com">ogproductions385@gmail.com</a></li>
           <li><strong>Based in</strong><span data-location>Salt Lake City / Kearns, Utah</span></li>
-          <li><strong>Pickup</strong><span data-pickup-note>Local pickup in the Salt Lake Valley (Salt Lake City / Midvale / Kearns). Message or reserve an item to arrange pickup or ask about shipping.</span></li>
+          <li><strong>Pickup &amp; shipping</strong><span>Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays FedEx shipping rates, added at Stripe checkout or quoted by ZIP code.</span></li>
+          <li><strong>Pickup area</strong><span data-pickup-note>Local pickup in the Salt Lake Valley (Salt Lake City / Midvale / Kearns). Message or reserve an item to arrange pickup or ask about shipping.</span></li>
         </ul>
       </div>
     </div>

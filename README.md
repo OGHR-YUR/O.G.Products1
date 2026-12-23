@@ -21,7 +21,7 @@ Plain HTML, CSS, and JavaScript. No build step. The catalog lives in `inventory.
 
 1. Open `inventory.json`.
 2. Copy one existing item object inside `"items"`.
-3. Give it a unique `"id"` and update the title, price, `priceLabel`, status, category, condition, pickup, description, and links.
+3. Give it a unique `"id"` and update the title, price, `priceLabel`, `retailPrice`, status, category, condition, pickup, description, links, `stripePaymentLink`, `shippingAvailable`, and `fedexShippingPrice`.
 4. Save the file and commit. The site reads the new item automatically.
 
 Use these status values so the badges and filters stay consistent:
@@ -38,6 +38,49 @@ If an item has no marketplace listing yet, leave `"links": {}`. Only the links y
 - `ebay`
 
 If the price is not set yet, use `"price": null` and a `priceLabel` such as `"Message for Price"` or `"Coming Soon"`.
+
+## Add a verified retail price
+
+Every item includes `retailPrice`. Use a verified MSRP or regular retail price, or `null` if it is not verified yet. Do not invent retail prices.
+
+When both `retailPrice` and `price` are numbers and `retailPrice` is greater than `price`, the card shows the retail price struck through, **Our Price**, and a savings pill such as `Save $249.99 (29% off)`. If `retailPrice` is less than or equal to `price`, the card shows the retail reference without a savings pill.
+
+```json
+"price": 600,
+"priceLabel": "$600",
+"retailPrice": 899
+```
+
+## Set pickup or FedEx shipping
+
+Every item includes:
+
+```json
+"shippingAvailable": false,
+"fedexShippingPrice": null
+```
+
+- `shippingAvailable: true` shows `Local Pickup (SLC) · FedEx Ground available — buyer pays FedEx shipping`.
+- If `fedexShippingPrice` is a number, the card also shows `+ $XX FedEx shipping`.
+- `shippingAvailable: false` shows `Local Pickup Only — Salt Lake Valley`. Use this for oversized items such as the acrylic tub and 60x40 mirror.
+
+Leave `fedexShippingPrice` as `null` until a real FedEx rate is known. Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays FedEx shipping rates, added at Stripe checkout or quoted by ZIP code.
+
+## Add a Stripe Payment Link
+
+Every item includes `stripePaymentLink`. Paste the live Stripe Payment Link URL into that field when checkout is ready:
+
+```json
+"stripePaymentLink": "https://buy.stripe.com/your-payment-link"
+```
+
+When the field has a URL, the item card shows a **Buy Now** button that opens Stripe checkout in a new tab. Leave the field empty to hide Buy Now and keep **Reserve / Ask About Item** as the primary button. Do not invent placeholder checkout URLs.
+
+Stripe checkout collects the buyer’s name, email, phone number, and shipping address for order and delivery updates.
+
+## Reserve / Ask About Item
+
+The on-site reservation form requires the buyer’s full name, email, and phone number. If they choose Local Pickup, it also requires a pickup preference. If the item is shippable and they choose FedEx Shipping, it requires a shipping address. The form then opens an email to `ogproductions385@gmail.com` with the item, price, and buyer details filled in.
 
 ## Add a photo
 

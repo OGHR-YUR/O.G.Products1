@@ -31,7 +31,8 @@
     items: [],
     category: "All",
     status: "All",
-    query: ""
+    query: "",
+    reserveItem: null
   };
 
   function esc(value) {
@@ -69,10 +70,43 @@
     return CATEGORY_STYLES[category] || { cls: "ph-default", icon: boxIcon };
   }
 
-  function mailtoFor(item) {
+  function money(value) {
+    var num = Number(value);
+    if (!isFinite(num)) return "";
+    return "$" + (Math.round(num * 100) % 100 === 0 ? String(Math.round(num)) : num.toFixed(2));
+  }
+
+  function retailComparison(item) {
+    if (item.retailPrice == null || item.price == null || item.retailPrice === "" || item.price === "") return null;
+    var retail = Number(item.retailPrice);
+    var price = Number(item.price);
+    if (!isFinite(retail) || !isFinite(price) || !(retail > price) || price < 0) return null;
+    var saved = retail - price;
+    var percent = Math.round((saved / retail) * 100);
+    return {
+      retailLabel: money(retail),
+      ourLabel: item.priceLabel || money(price),
+      savedLabel: money(saved),
+      percent: percent
+    };
+  }
+
+  function fulfillmentText(item) {
+    if (item.shippingAvailable === true) {
+      var line = "Local Pickup (SLC) · FedEx Ground available — buyer pays FedEx shipping";
+      if (item.fedexShippingPrice != null && item.fedexShippingPrice !== "" && isFinite(Number(item.fedexShippingPrice))) {
+        line += " · + " + money(item.fedexShippingPrice) + " FedEx shipping";
+      }
+      return line;
+    }
+    return "Local Pickup Only — Salt Lake Valley";
+  }
+
+  function mailtoFor(item, inquiry) {
     var email = state.brand.email || FALLBACK_BRAND.email;
     var price = item.priceLabel || "Message for Price";
-    var subject = "Reserve / Ask About: " + item.title;
+    var subject = "Reserve / Ask About: " + item.title + " (" + price + ")";
+    var details = inquiry || {};
     var body = [
       "Hi O.G.Products,",
       "",
@@ -82,10 +116,24 @@
       "Price: " + price,
       "Status: " + (item.status || ""),
       "Pickup: " + (item.pickup || ""),
+      "Fulfillment: " + fulfillmentText(item),
       "",
-      "Thanks!"
-    ].join("\n");
-    return "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      "Buyer details:",
+      "Full Name: " + (details.fullName || ""),
+      "Email: " + (details.email || ""),
+      "Phone Number: " + (details.phone || ""),
+      "Requested fulfillment: " + (details.fulfillment === "fedex" ? "FedEx Shipping" : "Local Pickup")
+    ];
+    if (details.fulfillment === "fedex") {
+      body.push("Shipping Address: " + [details.shipStreet, details.shipCity, details.shipState, details.shipZip].filter(Boolean).join(", "));
+    } else {
+      body.push("Pickup preference: " + (details.pickupPreference || ""));
+    }
+    if (details.message) {
+      body.push("", "Message:", details.message);
+    }
+    body.push("", "Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays FedEx shipping rates.", "", "Thanks!");
+    return "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.join("\n"));
   }
 
   function mediaHtml(item) {
@@ -107,17 +155,56 @@
     return html ? '<div class="market-links">' + html + "</div>" : "";
   }
 
+  function stripePaymentLink(item) {
+    var url = item && item.stripePaymentLink != null ? String(item.stripePaymentLink).trim() : "";
+    if (!url || !/^https?:\/\//i.test(url)) return "";
+    return url;
+  }
+
+  function actionsHtml(item) {
+    var buyUrl = stripePaymentLink(item);
+    var reserveClass = buyUrl ? "btn btn-ghost btn-sm btn-block reserve-btn" : "btn btn-primary btn-sm btn-block reserve-btn";
+    var buyHtml = buyUrl
+      ? '<a class="btn btn-stripe btn-sm btn-block" href="' + esc(buyUrl) + '" target="_blank" rel="noopener noreferrer">Buy Now</a>'
+      : "";
+    return '<div class="item-actions">' + buyHtml + '<button class="' + reserveClass + '" type="button" data-id="' + esc(item.id) + '">Reserve / Ask About Item</button></div>';
+  }
+
+  function priceHtml(item) {
+    var deal = retailComparison(item);
+    if (deal) {
+      return (
+        '<div class="price-stack">' +
+          '<div class="retail-price">Retail <s>' + esc(deal.retailLabel) + "</s></div>" +
+          '<div class="price">Our Price ' + esc(deal.ourLabel) + "</div>" +
+          '<div class="save-pill">Save ' + esc(deal.savedLabel) + " (" + esc(deal.percent) + "% off)</div>" +
+        "</div>"
+      );
+    }
+    if (item.retailPrice != null && item.retailPrice !== "" && isFinite(Number(item.retailPrice))) {
+      return (
+        '<div class="price-stack">' +
+          '<div class="retail-price retail-ref">Retail ' + esc(money(item.retailPrice)) + "</div>" +
+          '<div class="price">' + esc(item.priceLabel) + "</div>" +
+        "</div>"
+      );
+    }
+    return '<div class="price">' + esc(item.priceLabel) + "</div>";
+  }
+
   function cardHtml(item) {
+    var shipClass = item.shippingAvailable === true ? "fulfillment-line is-shippable" : "fulfillment-line is-pickup-only";
     return (
       '<article class="item-card" data-id="' + esc(item.id) + '" data-category="' + esc(item.category) + '" data-status="' + esc(item.status) + '">' +
         mediaHtml(item) +
         '<div class="item-body">' +
-          '<div class="item-top"><h3>' + esc(item.title) + '</h3><div class="price">' + esc(item.priceLabel) + "</div></div>" +
+          '<div class="item-top"><h3>' + esc(item.title) + "</h3>" + priceHtml(item) + "</div>" +
           '<div class="meta-row"><span class="meta-tag">' + esc(item.category) + '</span><span class="meta-tag">' + esc(item.condition) + "</span></div>" +
           "<p>" + esc(item.description) + "</p>" +
           '<div class="pickup-line">' + esc(item.pickup) + "</div>" +
+          '<div class="' + shipClass + '">' + esc(fulfillmentText(item)) + "</div>" +
           linksHtml(item) +
-          '<div class="item-actions"><button class="btn btn-primary btn-sm btn-block reserve-btn" type="button" data-id="' + esc(item.id) + '">Reserve / Ask About Item</button></div>' +
+          actionsHtml(item) +
         "</div>" +
       "</article>"
     );
@@ -188,16 +275,50 @@
     });
   }
 
+  function syncReserveFields() {
+    var form = document.getElementById("reserve-form");
+    if (!form) return;
+    var method = (form.querySelector('input[name="fulfillment"]:checked') || {}).value || "pickup";
+    var pickupFields = document.getElementById("reserve-pickup-fields");
+    var shipFields = document.getElementById("reserve-ship-fields");
+    var pickupPref = form.pickupPreference;
+    var shipInputs = [form.shipStreet, form.shipCity, form.shipState, form.shipZip];
+    if (pickupFields) pickupFields.hidden = method !== "pickup";
+    if (shipFields) shipFields.hidden = method !== "fedex";
+    if (pickupPref) pickupPref.required = method === "pickup";
+    shipInputs.forEach(function (input) {
+      if (input) input.required = method === "fedex";
+    });
+  }
+
   function openReserve(item) {
     var dialog = document.getElementById("reserve-dialog");
+    var form = document.getElementById("reserve-form");
     if (!dialog || !item) return;
+    state.reserveItem = item;
     dialog.querySelector("[data-reserve-title]").textContent = item.title;
     dialog.querySelector("[data-reserve-price]").textContent = item.priceLabel;
     dialog.querySelector("[data-reserve-status]").textContent = item.status;
-    var mail = dialog.querySelector("[data-reserve-mailto]");
-    mail.href = mailtoFor(item);
+    var fulfillment = dialog.querySelector("[data-reserve-fulfillment]");
+    if (fulfillment) fulfillment.textContent = fulfillmentText(item);
+    if (form) {
+      form.reset();
+      var fedexChoice = form.querySelector("[data-fedex-choice]");
+      var fedexInput = form.querySelector('input[name="fulfillment"][value="fedex"]');
+      var canShip = item.shippingAvailable === true;
+      if (fedexChoice) fedexChoice.hidden = !canShip;
+      if (fedexInput) fedexInput.disabled = !canShip;
+      form.querySelector('input[name="fulfillment"][value="pickup"]').checked = true;
+      var status = document.getElementById("reserve-status");
+      if (status) {
+        status.textContent = "";
+        status.className = "form-status";
+      }
+      syncReserveFields();
+    }
     if (typeof dialog.showModal === "function") dialog.showModal();
-    else window.location.href = mailtoFor(item);
+    var card = dialog.querySelector(".modal-card");
+    if (card) card.scrollTop = 0;
   }
 
   function bindCatalog() {
@@ -252,6 +373,43 @@
         if (event.target === dialog) dialog.close();
       });
     }
+
+    var reserveForm = document.getElementById("reserve-form");
+    if (reserveForm) {
+      reserveForm.addEventListener("change", function (event) {
+        if (event.target && event.target.name === "fulfillment") syncReserveFields();
+      });
+      reserveForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        syncReserveFields();
+        if (!reserveForm.checkValidity()) {
+          reserveForm.reportValidity();
+          return;
+        }
+        var item = state.reserveItem;
+        if (!item) return;
+        var inquiry = {
+          fullName: reserveForm.fullName.value.trim(),
+          email: reserveForm.email.value.trim(),
+          phone: reserveForm.phone.value.trim(),
+          fulfillment: (reserveForm.querySelector('input[name="fulfillment"]:checked') || {}).value || "pickup",
+          pickupPreference: reserveForm.pickupPreference.value.trim(),
+          shipStreet: reserveForm.shipStreet.value.trim(),
+          shipCity: reserveForm.shipCity.value.trim(),
+          shipState: reserveForm.shipState.value.trim(),
+          shipZip: reserveForm.shipZip.value.trim(),
+          message: reserveForm.message.value.trim()
+        };
+        var href = mailtoFor(item, inquiry);
+        reserveForm.setAttribute("data-last-mailto", href);
+        var status = document.getElementById("reserve-status");
+        if (status) {
+          status.textContent = "Opening your email app with this reservation inquiry ready to send.";
+          status.classList.add("ok");
+        }
+        window.location.href = href;
+      });
+    }
   }
 
   function bindChrome() {
@@ -277,18 +435,49 @@
 
     var form = document.getElementById("contact-form");
     if (form) {
+      function syncContactFields() {
+        var method = (form.querySelector('input[name="fulfillment"]:checked') || {}).value || "pickup";
+        var pickupFields = document.getElementById("contact-pickup-fields");
+        var shipFields = document.getElementById("contact-ship-fields");
+        if (pickupFields) pickupFields.hidden = method !== "pickup";
+        if (shipFields) shipFields.hidden = method !== "fedex";
+        if (form.pickupPreference) form.pickupPreference.required = method === "pickup";
+        [form.shipStreet, form.shipCity, form.shipState, form.shipZip].forEach(function (input) {
+          if (input) input.required = method === "fedex";
+        });
+      }
+      form.addEventListener("change", function (event) {
+        if (event.target && event.target.name === "fulfillment") syncContactFields();
+      });
+      syncContactFields();
       form.addEventListener("submit", function (event) {
         event.preventDefault();
+        syncContactFields();
         if (!form.checkValidity()) {
           form.reportValidity();
           return;
         }
         var name = form.name.value.trim();
         var from = form.email.value.trim();
+        var phone = form.phone.value.trim();
         var topic = form.topic.value;
+        var method = (form.querySelector('input[name="fulfillment"]:checked') || {}).value || "pickup";
         var message = form.message.value.trim();
         var subject = "O.G.Products inquiry: " + topic;
-        var body = "Name: " + name + "\nEmail: " + from + "\nTopic: " + topic + "\n\n" + message;
+        var bodyLines = [
+          "Full Name: " + name,
+          "Email: " + from,
+          "Phone Number: " + phone,
+          "Topic: " + topic,
+          "Fulfillment: " + (method === "fedex" ? "FedEx Shipping" : "Local Pickup")
+        ];
+        if (method === "fedex") {
+          bodyLines.push("Shipping Address: " + [form.shipStreet.value, form.shipCity.value, form.shipState.value, form.shipZip.value].map(function (part) { return part.trim(); }).filter(Boolean).join(", "));
+        } else {
+          bodyLines.push("Pickup preference: " + form.pickupPreference.value.trim());
+        }
+        bodyLines.push("", message);
+        var body = bodyLines.join("\n");
         window.location.href = "mailto:" + (state.brand.email || FALLBACK_BRAND.email) + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
         var status = document.getElementById("form-status");
         if (status) {
