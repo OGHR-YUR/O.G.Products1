@@ -35,8 +35,8 @@
     {
       "id": "yitamotor-silverado-bed-cover",
       "title": "YITAMOTOR Tri-Fold Silverado Bed Cover",
-      "price": 380,
-      "priceLabel": "$380",
+      "price": 450,
+      "priceLabel": "$450",
       "status": "Available",
       "category": "Automotive",
       "condition": "New / Open Box",
@@ -47,7 +47,7 @@
         "ksl": "https://classifieds.ksl.com/listing/82703605",
         "offerup": "https://offerup.com/item/detail/1450e7da-4952-31d6-9a23-549b19ad02a6"
       },
-      "stripePaymentLink": "https://buy.stripe.com/14AdRb2xVcqf2gd7XP5Vu09",
+      "stripePaymentLink": "https://buy.stripe.com/00w7sN2xVfCr3khba15Vu0a",
       "retailPrice": 459.99,
       "shippingAvailable": false,
       "fedexShippingPrice": null,
