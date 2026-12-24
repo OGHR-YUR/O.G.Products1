@@ -21,7 +21,7 @@ Plain HTML, CSS, and JavaScript. No build step. The catalog lives in `inventory.
 
 1. Open `inventory.json`.
 2. Copy one existing item object inside `"items"`.
-3. Give it a unique `"id"` and update the title, price, `priceLabel`, `retailPrice`, status, category, condition, pickup, description, links, `stripePaymentLink`, `stripeProcessingFee`, `shippingAvailable`, `fedexShippingPrice`, `weightLbs`, and `dimensionsIn`.
+3. Give it a unique `"id"` and update the title, price, `priceLabel`, `previousPrice`, `retailPrice`, status, category, condition, pickup, description, links, `stripePaymentLink`, `stripeProcessingFee`, `shippingAvailable`, `fedexShippingPrice`, `weightLbs`, and `dimensionsIn`.
 4. Save the file and commit. The site reads the new item automatically.
 
 Use these status values so the badges and filters stay consistent:
@@ -45,12 +45,15 @@ Every item includes `retailPrice`. Use a verified MSRP or regular retail price, 
 
 When both `retailPrice` and `price` are numbers and `retailPrice` is greater than `price`, the card shows the retail price struck through, **Our Price**, and a savings pill such as `Save $249.99 (29% off)`. If `retailPrice` is less than or equal to `price`, the card shows the retail reference without a savings pill.
 
+To mark a price drop, set `previousPrice` above the current `price`. The card and gallery then show a **Price Reduced · Was $X** pill next to the new price.
+
 Every card also shows a labeled **Condition** row from the item’s `condition` field, so quality is visible at a glance.
 
 ```json
-"price": 600,
-"priceLabel": "$600",
-"retailPrice": 899
+"previousPrice": 600,
+"price": 590,
+"priceLabel": "$590",
+"retailPrice": 849.99
 ```
 
 ## Set pickup or FedEx shipping
@@ -76,9 +79,10 @@ Leave `fedexShippingPrice`, `weightLbs`, or `dimensionsIn` as `null` until they 
 Every item includes `stripePaymentLink` and `stripeProcessingFee`. Keep `price` and `priceLabel` at the regular listed price. Put the fee-inclusive Stripe Payment Link in `stripePaymentLink`, and put that item’s online processing fee in `stripeProcessingFee`:
 
 ```json
-"price": 600,
-"priceLabel": "$600",
-"stripeProcessingFee": 18.23,
+"previousPrice": 600,
+"price": 590,
+"priceLabel": "$590",
+"stripeProcessingFee": 17.93,
 "stripePaymentLink": "https://buy.stripe.com/your-payment-link"
 ```
 

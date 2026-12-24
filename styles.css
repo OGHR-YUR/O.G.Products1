@@ -433,16 +433,23 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 }
 .retail-price s { text-decoration-thickness: 2px; }
 .retail-ref { letter-spacing: .01em; }
-.save-pill {
+.save-pill,
+.price-drop-pill {
   display: inline-flex;
-  background: #1d3a16;
-  color: #b6f08a;
   border-radius: 999px;
   padding: .18rem .55rem;
   font-size: .72rem;
   font-weight: 800;
   letter-spacing: .03em;
   white-space: nowrap;
+}
+.save-pill {
+  background: #1d3a16;
+  color: #b6f08a;
+}
+.price-drop-pill {
+  background: #3a2410;
+  color: #ffd089;
 }
 .meta-row {
   display: flex;

@@ -151,6 +151,23 @@
     };
   }
 
+  function priceDrop(item) {
+    if (!item || item.previousPrice == null || item.price == null || item.previousPrice === "" || item.price === "") return null;
+    var previous = Number(item.previousPrice);
+    var price = Number(item.price);
+    if (!isFinite(previous) || !isFinite(price) || !(previous > price) || price < 0) return null;
+    return {
+      previousLabel: money(previous),
+      dropLabel: money(previous - price)
+    };
+  }
+
+  function priceDropHtml(item) {
+    var drop = priceDrop(item);
+    if (!drop) return "";
+    return '<div class="price-drop-pill">Price Reduced · Was ' + esc(drop.previousLabel) + "</div>";
+  }
+
   function retailComparison(item) {
     if (item.retailPrice == null || item.price == null || item.retailPrice === "" || item.price === "") return null;
     var retail = Number(item.retailPrice);
@@ -281,11 +298,13 @@
 
   function priceHtml(item) {
     var deal = retailComparison(item);
+    var dropHtml = priceDropHtml(item);
     if (deal) {
       return (
         '<div class="price-stack">' +
           '<div class="retail-price">Retail <s>' + esc(deal.retailLabel) + "</s></div>" +
           '<div class="price">Our Price ' + esc(deal.ourLabel) + "</div>" +
+          dropHtml +
           '<div class="save-pill">Save ' + esc(deal.savedLabel) + " (" + esc(deal.percent) + "% off)</div>" +
         "</div>"
       );
@@ -295,10 +314,11 @@
         '<div class="price-stack">' +
           '<div class="retail-price retail-ref">Retail ' + esc(money(item.retailPrice)) + "</div>" +
           '<div class="price">' + esc(item.priceLabel) + "</div>" +
+          dropHtml +
         "</div>"
       );
     }
-    return '<div class="price">' + esc(item.priceLabel) + "</div>";
+    return '<div class="price-stack"><div class="price">' + esc(item.priceLabel) + "</div>" + dropHtml + "</div>";
   }
 
   function cardHtml(item) {
@@ -337,7 +357,7 @@
     if (state.category !== "All" && item.category !== state.category) return false;
     if (state.status !== "All" && item.status !== state.status) return false;
     if (!state.query) return true;
-    var haystack = [item.title, item.category, item.condition, item.description, item.pickup, item.status, item.priceLabel].join(" ").toLowerCase();
+    var haystack = [item.title, item.category, item.condition, item.description, item.pickup, item.status, item.priceLabel, item.previousPrice].join(" ").toLowerCase();
     return haystack.indexOf(state.query) !== -1;
   }
 
