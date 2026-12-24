@@ -4,7 +4,9 @@
     "tagline": "Local Salt Lake City Deals & Inventory",
     "location": "Salt Lake City / Kearns, Utah",
     "email": "ogproductions385@gmail.com",
-    "pickupNote": "Local pickup in the Salt Lake Valley (Salt Lake City / Midvale / Kearns). Message or reserve an item to arrange pickup or ask about shipping."
+    "pickupNote": "Local pickup in the Salt Lake Valley (Salt Lake City / Midvale / Kearns). Message or reserve an item to arrange pickup or ask about shipping.",
+    "venmoHandle": "",
+    "zelleContact": ""
   },
   "items": [
     {
@@ -22,7 +24,7 @@
         "ksl": "https://classifieds.ksl.com/listing/82703609",
         "offerup": "https://offerup.com/item/detail/7a2dc652-562c-3c40-a08f-ac8bde5643d2"
       },
-      "stripePaymentLink": "https://buy.stripe.com/bJe28tdcz0Hx0851zr5Vu03",
+      "stripePaymentLink": "https://buy.stripe.com/fZu14pegDgGv9IF91T5Vu0d",
       "retailPrice": 849.99,
       "shippingAvailable": true,
       "fedexShippingPrice": 28.99,
@@ -30,7 +32,16 @@
       "dimensionsIn": "19x16x11",
       "image": "assets/products/nespresso-creatista-pro.jpg",
       "alt": "Breville Nespresso Creatista Pro espresso machine in Black Truffle",
-      "imageFit": "contain"
+      "imageFit": "contain",
+      "images": [
+        "assets/products/nespresso-creatista-pro.jpg",
+        "assets/products/nespresso-creatista-pro-1.jpg",
+        "assets/products/nespresso-creatista-pro-2.jpg",
+        "assets/products/nespresso-creatista-pro-3.jpg",
+        "assets/products/nespresso-creatista-pro-4.jpg",
+        "assets/products/nespresso-creatista-pro-5.jpg"
+      ],
+      "stripeProcessingFee": 18.23
     },
     {
       "id": "yitamotor-silverado-bed-cover",
@@ -47,15 +58,22 @@
         "ksl": "https://classifieds.ksl.com/listing/82703605",
         "offerup": "https://offerup.com/item/detail/1450e7da-4952-31d6-9a23-549b19ad02a6"
       },
-      "stripePaymentLink": "https://buy.stripe.com/00w7sN2xVfCr3khba15Vu0a",
-      "retailPrice": 459.99,
+      "stripePaymentLink": "https://buy.stripe.com/dRmaEZ8WjgGv7Ax2Dv5Vu0e",
+      "retailPrice": 650,
       "shippingAvailable": false,
       "fedexShippingPrice": null,
       "weightLbs": 68.3,
       "dimensionsIn": "65x26x8",
       "image": "assets/products/yitamotor-silverado-bed-cover.jpg",
       "alt": "Silver Chevy Silverado with a black YITAMOTOR hard tri-fold tonneau cover",
-      "imageFit": "contain"
+      "imageFit": "contain",
+      "images": [
+        "assets/products/yitamotor-silverado-bed-cover.jpg",
+        "assets/products/yitamotor-silverado-bed-cover-2.jpg",
+        "assets/products/yitamotor-silverado-bed-cover-3.jpg",
+        "assets/products/yitamotor-silverado-bed-cover-4.jpg"
+      ],
+      "stripeProcessingFee": 13.75
     },
     {
       "id": "freestanding-acrylic-tub-55",
@@ -72,7 +90,7 @@
         "ksl": "https://classifieds.ksl.com/listing/82703666",
         "offerup": "https://offerup.com/item/detail/c3b04f2e-70a1-3b81-9bbb-b6200d641234"
       },
-      "stripePaymentLink": "https://buy.stripe.com/dRmfZj7Sf89Z6wtgul5Vu05",
+      "stripePaymentLink": "https://buy.stripe.com/28E8wR3BZ4XN7Ax5PH5Vu0c",
       "retailPrice": 846.99,
       "shippingAvailable": false,
       "fedexShippingPrice": null,
@@ -80,7 +98,18 @@
       "dimensionsIn": null,
       "image": "assets/products/freestanding-acrylic-tub-55.jpg",
       "alt": "White freestanding acrylic soaking tub filled with water in a bathroom",
-      "imageFit": "cover"
+      "imageFit": "cover",
+      "images": [
+        "assets/products/freestanding-acrylic-tub-55.jpg",
+        "assets/products/freestanding-acrylic-tub-55-1.jpg",
+        "assets/products/freestanding-acrylic-tub-55-3.jpg",
+        "assets/products/freestanding-acrylic-tub-55-4.jpg",
+        "assets/products/freestanding-acrylic-tub-55-5.jpg",
+        "assets/products/freestanding-acrylic-tub-55-6.jpg",
+        "assets/products/freestanding-acrylic-tub-55-7.jpg",
+        "assets/products/freestanding-acrylic-tub-55-8.jpg"
+      ],
+      "stripeProcessingFee": 13.72
     },
     {
       "id": "amorho-60x40-led-mirror",
@@ -98,7 +127,7 @@
         "ebay": "https://www.ebay.com/itm/377734348280",
         "offerup": "https://offerup.com/item/detail/f425a116-32f4-368d-b794-96e756e0bc34"
       },
-      "stripePaymentLink": "https://buy.stripe.com/9B6aEZ7Sf89Z8EBgul5Vu06",
+      "stripePaymentLink": "https://buy.stripe.com/fZudRbegD1LB7Ax0vn5Vu0g",
       "retailPrice": 399.99,
       "shippingAvailable": false,
       "fedexShippingPrice": null,
@@ -106,7 +135,19 @@
       "dimensionsIn": null,
       "image": "assets/products/amorho-60x40-led-mirror.jpg",
       "alt": "Large Amorho 60 x 40 inch LED bathroom mirror with black frame and front and back lighting over a double vanity",
-      "imageFit": "cover"
+      "imageFit": "cover",
+      "images": [
+        "assets/products/amorho-60x40-led-mirror.jpg",
+        "assets/products/amorho-60x40-led-mirror-1.jpg",
+        "assets/products/amorho-60x40-led-mirror-2.jpg",
+        "assets/products/amorho-60x40-led-mirror-3.jpg",
+        "assets/products/amorho-60x40-led-mirror-4.jpg",
+        "assets/products/amorho-60x40-led-mirror-6.jpg",
+        "assets/products/amorho-60x40-led-mirror-7.jpg",
+        "assets/products/amorho-60x40-led-mirror-8.jpg",
+        "assets/products/amorho-60x40-led-mirror-9.jpg"
+      ],
+      "stripeProcessingFee": 7.78
     },
     {
       "id": "coway-airmega-ap-1512nw",
@@ -123,7 +164,7 @@
         "ksl": "https://classifieds.ksl.com/listing/82703651",
         "offerup": "https://offerup.com/item/detail/b1ead22c-acc2-3e26-98f0-6b6bca732c0e"
       },
-      "stripePaymentLink": "https://buy.stripe.com/28EeVfa0n3TJ3kh2Dv5Vu07",
+      "stripePaymentLink": "https://buy.stripe.com/6oU3cx5K71LB8EB4LD5Vu0h",
       "retailPrice": 269.99,
       "shippingAvailable": true,
       "fedexShippingPrice": 30.99,
@@ -131,7 +172,20 @@
       "dimensionsIn": "20x19x11",
       "image": "assets/products/coway-airmega-ap-1512nw.jpg",
       "alt": "White Coway Airmega Mighty2 AP-1512N(W) air purifier",
-      "imageFit": "contain"
+      "imageFit": "contain",
+      "images": [
+        "assets/products/coway-airmega-ap-1512nw.jpg",
+        "assets/products/coway-airmega-ap-1512nw-1.jpg",
+        "assets/products/coway-airmega-ap-1512nw-2.jpg",
+        "assets/products/coway-airmega-ap-1512nw-3.jpg",
+        "assets/products/coway-airmega-ap-1512nw-4.jpg",
+        "assets/products/coway-airmega-ap-1512nw-5.jpg",
+        "assets/products/coway-airmega-ap-1512nw-6.jpg",
+        "assets/products/coway-airmega-ap-1512nw-7.jpg",
+        "assets/products/coway-airmega-ap-1512nw-8.jpg",
+        "assets/products/coway-airmega-ap-1512nw-9.jpg"
+      ],
+      "stripeProcessingFee": 6.85
     },
     {
       "id": "bmw-5-series-suspension-kit",
@@ -148,7 +202,7 @@
         "ksl": "https://classifieds.ksl.com/listing/82703662",
         "offerup": "https://offerup.com/item/detail/04b6e4ac-4910-3ed7-bf97-0b908929b3d2"
       },
-      "stripePaymentLink": "https://buy.stripe.com/7sY14pdczbmbdYV7XP5Vu08",
+      "stripePaymentLink": "https://buy.stripe.com/3cIdRb8WjgGv7Ax5PH5Vu0i",
       "retailPrice": 319.99,
       "shippingAvailable": true,
       "fedexShippingPrice": 33.99,
@@ -156,20 +210,33 @@
       "dimensionsIn": "20x12x8",
       "image": "assets/products/bmw-5-series-suspension-kit.jpg",
       "alt": "Rockplanet BMW 5 Series suspension kit with control arms, tie rods, and sway bar links",
-      "imageFit": "contain"
+      "imageFit": "contain",
+      "images": [
+        "assets/products/bmw-5-series-suspension-kit.jpg",
+        "assets/products/bmw-5-series-suspension-kit-2.jpg",
+        "assets/products/bmw-5-series-suspension-kit-3.jpg",
+        "assets/products/bmw-5-series-suspension-kit-4.jpg",
+        "assets/products/bmw-5-series-suspension-kit-5.jpg",
+        "assets/products/bmw-5-series-suspension-kit-6.jpg",
+        "assets/products/bmw-5-series-suspension-kit-7.jpg",
+        "assets/products/bmw-5-series-suspension-kit-8.jpg",
+        "assets/products/bmw-5-series-suspension-kit-9.jpg",
+        "assets/products/bmw-5-series-suspension-kit-10.jpg"
+      ],
+      "stripeProcessingFee": 5.06
     },
     {
       "id": "bose-bass-module-500",
       "title": "Bose Bass Module 500 Wireless Subwoofer",
-      "price": null,
-      "priceLabel": "Message for Price",
-      "status": "Just Arrived",
+      "price": 260,
+      "priceLabel": "$260",
+      "status": "Available",
       "category": "Electronics & Audio",
       "condition": "Open Box — Minor Cosmetic Wear (Power Cord Included)",
       "pickup": "Local pickup — Salt Lake City, UT",
-      "description": "Compact Bose Bass Module 500 wireless subwoofer. Just arrived — message to reserve or ask about pricing.",
+      "description": "Compact Bose Bass Module 500 wireless subwoofer (power cord included). Available for local pickup in Salt Lake City or FedEx Ground shipping.",
       "links": {},
-      "stripePaymentLink": "",
+      "stripePaymentLink": "https://buy.stripe.com/cNi5kFegD9e31c9fqh5Vu0f",
       "retailPrice": 549,
       "shippingAvailable": true,
       "fedexShippingPrice": 22.99,
@@ -177,7 +244,11 @@
       "dimensionsIn": "13x13x13",
       "image": "assets/products/bose-bass-module-500.jpg",
       "alt": "Black Bose Bass Module 500 wireless subwoofer",
-      "imageFit": "contain"
+      "imageFit": "contain",
+      "images": [
+        "assets/products/bose-bass-module-500.jpg"
+      ],
+      "stripeProcessingFee": 8.07
     }
   ]
 }

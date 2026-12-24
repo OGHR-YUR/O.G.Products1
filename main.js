@@ -7,7 +7,9 @@
     tagline: "Local Salt Lake City Deals & Inventory",
     location: "Salt Lake City / Kearns, Utah",
     email: "ogproductions385@gmail.com",
-    pickupNote: "Local pickup in the Salt Lake Valley (Salt Lake City / Midvale / Kearns). Message or reserve an item to arrange pickup or ask about shipping."
+    pickupNote: "Local pickup in the Salt Lake Valley (Salt Lake City / Midvale / Kearns). Message or reserve an item to arrange pickup or ask about shipping.",
+    venmoHandle: "",
+    zelleContact: ""
   };
 
   var MARKETPLACES = [
@@ -32,7 +34,15 @@
     category: "All",
     status: "All",
     query: "",
-    reserveItem: null
+    reserveItem: null,
+    checkoutItem: null,
+    galleryItem: null,
+    galleryIndex: 0,
+    galleryView: "photos",
+    galleryBound: false,
+    checkoutBound: false,
+    modelViewerPromise: null,
+    spinIndex: 0
   };
 
   function esc(value) {
@@ -74,6 +84,71 @@
     var num = Number(value);
     if (!isFinite(num)) return "";
     return "$" + (Math.round(num * 100) % 100 === 0 ? String(Math.round(num)) : num.toFixed(2));
+  }
+
+  function moneyExact(value) {
+    var num = Number(value);
+    if (!isFinite(num)) num = 0;
+    return "$" + num.toFixed(2);
+  }
+
+  function listedPrice(item) {
+    if (item && item.priceLabel) return item.priceLabel;
+    if (item && item.price != null && isFinite(Number(item.price))) return money(item.price);
+    return "Message for Price";
+  }
+
+  function localAsset(path) {
+    var value = path && String(path).trim();
+    if (!value || /^https?:\/\//i.test(value) || value.indexOf("..") !== -1) return "";
+    return value;
+  }
+
+  function modelPath(item) {
+    var path = localAsset(item && item.model3d);
+    return path && /\.glb$/i.test(path) ? path : "";
+  }
+
+  function spinFrames(item) {
+    var frames = [];
+    var listed = Array.isArray(item && item.spin360Frames) ? item.spin360Frames : [];
+    listed.forEach(function (src) {
+      var path = localAsset(src);
+      if (path && frames.indexOf(path) === -1) frames.push(path);
+    });
+    return frames;
+  }
+
+  function hasSpinView(item) {
+    return !!(modelPath(item) || spinFrames(item).length > 1);
+  }
+
+  function paymentLabel(method) {
+    if (method === "stripe") return "Card / Apple Pay (Stripe)";
+    if (method === "cash") return "Cash at Pickup";
+    if (method === "venmo") return "Venmo";
+    if (method === "zelle") return "Zelle";
+    return method || "Ask / Other";
+  }
+
+  function checkoutTotals(item, fulfillment, method) {
+    var price = item && item.price != null && isFinite(Number(item.price)) ? Number(item.price) : 0;
+    var ship = 0;
+    if (fulfillment === "fedex" && item && item.shippingAvailable === true && item.fedexShippingPrice != null && isFinite(Number(item.fedexShippingPrice))) {
+      ship = Number(item.fedexShippingPrice);
+    }
+    var fee = 0;
+    if (method === "stripe" && item && item.stripeProcessingFee != null && isFinite(Number(item.stripeProcessingFee))) {
+      fee = Number(item.stripeProcessingFee);
+    }
+    var tax = 0;
+    return {
+      item: price,
+      shipping: ship,
+      fee: fee,
+      tax: tax,
+      total: price + ship + fee + tax
+    };
   }
 
   function retailComparison(item) {
@@ -121,7 +196,8 @@
       "Full Name: " + (details.fullName || ""),
       "Email: " + (details.email || ""),
       "Phone Number: " + (details.phone || ""),
-      "Requested fulfillment: " + (details.fulfillment === "fedex" ? "FedEx Shipping" : "Local Pickup")
+      "Requested fulfillment: " + (details.fulfillment === "fedex" ? "FedEx Shipping" : "Local Pickup"),
+      "Payment method: " + (details.paymentMethod || "Ask / Other")
     ];
     if (details.fulfillment === "fedex") {
       body.push("Shipping Address: " + [details.shipStreet, details.shipCity, details.shipState, details.shipZip].filter(Boolean).join(", "));
@@ -135,15 +211,35 @@
     return "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.join("\n"));
   }
 
+  function itemImages(item) {
+    var images = [];
+    var listed = Array.isArray(item && item.images) ? item.images : [];
+    listed.forEach(function (src) {
+      var path = src && String(src).trim();
+      if (path && images.indexOf(path) === -1) images.push(path);
+    });
+    var primary = item && item.image && String(item.image).trim();
+    if (primary && images.indexOf(primary) === -1) images.unshift(primary);
+    return images;
+  }
+
+  function photoBadgeHtml(item) {
+    var count = itemImages(item).length;
+    if (count > 1) return '<span class="photo-count">' + count + " photos</span>";
+    if (count === 1) return '<span class="photo-count">View photo</span>';
+    return "";
+  }
+
   function mediaHtml(item) {
     var image = item.image && String(item.image).trim();
+    var badge = photoBadgeHtml(item);
     if (image) {
       var fit = item.imageFit === "cover" ? "cover" : "contain";
       var alt = item.alt && String(item.alt).trim() ? item.alt : item.title;
-      return '<div class="item-media is-' + fit + '"><span class="status-badge ' + statusClass(item.status) + '">' + esc(item.status) + '</span><img src="' + esc(image) + '" alt="' + esc(alt) + '" loading="lazy"></div>';
+      return '<button class="item-media is-' + fit + ' gallery-open" type="button" data-id="' + esc(item.id) + '" aria-label="View photos of ' + esc(item.title) + '"><span class="status-badge ' + statusClass(item.status) + '">' + esc(item.status) + "</span>" + badge + '<img src="' + esc(image) + '" alt="' + esc(alt) + '" loading="lazy"></button>';
     }
     var style = categoryStyle(item.category);
-    return '<div class="item-media"><span class="status-badge ' + statusClass(item.status) + '">' + esc(item.status) + '</span><div class="ph ' + style.cls + '" role="img" aria-label="' + esc(item.category) + ' placeholder">' + style.icon() + '<span class="ph-label">' + esc(item.category) + "</span></div></div>";
+    return '<button class="item-media gallery-open" type="button" data-id="' + esc(item.id) + '" aria-label="View details for ' + esc(item.title) + '"><span class="status-badge ' + statusClass(item.status) + '">' + esc(item.status) + "</span>" + badge + '<div class="ph ' + style.cls + '" role="img" aria-label="' + esc(item.category) + ' placeholder">' + style.icon() + '<span class="ph-label">' + esc(item.category) + "</span></div></button>";
   }
 
   function linksHtml(item) {
@@ -164,9 +260,10 @@
 
   function actionsHtml(item) {
     var buyUrl = stripePaymentLink(item);
-    var reserveClass = buyUrl ? "btn btn-ghost btn-sm btn-block reserve-btn" : "btn btn-primary btn-sm btn-block reserve-btn";
-    var buyHtml = buyUrl
-      ? '<a class="btn btn-stripe btn-sm btn-block" href="' + esc(buyUrl) + '" target="_blank" rel="noopener noreferrer">Buy Now</a>'
+    var canCheckout = !!(buyUrl || (item && item.price != null && isFinite(Number(item.price))));
+    var reserveClass = canCheckout ? "btn btn-ghost btn-sm btn-block reserve-btn" : "btn btn-primary btn-sm btn-block reserve-btn";
+    var buyHtml = canCheckout
+      ? '<button class="btn btn-stripe btn-sm btn-block checkout-btn" type="button" data-id="' + esc(item.id) + '">Buy / Checkout</button>'
       : "";
     return '<div class="item-actions">' + buyHtml + '<button class="' + reserveClass + '" type="button" data-id="' + esc(item.id) + '">Reserve / Ask About Item</button></div>';
   }
@@ -210,7 +307,7 @@
       '<article class="item-card" data-id="' + esc(item.id) + '" data-category="' + esc(item.category) + '" data-status="' + esc(item.status) + '">' +
         mediaHtml(item) +
         '<div class="item-body">' +
-          '<div class="item-top"><h3>' + esc(item.title) + "</h3>" + priceHtml(item) + "</div>" +
+          '<div class="item-top"><h3><button class="item-title gallery-open" type="button" data-id="' + esc(item.id) + '">' + esc(item.title) + "</button></h3>" + priceHtml(item) + "</div>" +
           '<div class="meta-row"><span class="meta-tag">' + esc(item.category) + "</span></div>" +
           conditionHtml(item) +
           "<p>" + esc(item.description) + "</p>" +
@@ -304,7 +401,7 @@
     });
   }
 
-  function openReserve(item) {
+  function openReserve(item, paymentMethod) {
     var dialog = document.getElementById("reserve-dialog");
     var form = document.getElementById("reserve-form");
     if (!dialog || !item) return;
@@ -330,6 +427,7 @@
       if (fedexChoice) fedexChoice.hidden = !canShip;
       if (fedexInput) fedexInput.disabled = !canShip;
       form.querySelector('input[name="fulfillment"][value="pickup"]').checked = true;
+      if (form.paymentMethod) form.paymentMethod.value = paymentMethod || "Ask / Other";
       var status = document.getElementById("reserve-status");
       if (status) {
         status.textContent = "";
@@ -340,6 +438,383 @@
     if (typeof dialog.showModal === "function") dialog.showModal();
     var card = dialog.querySelector(".modal-card");
     if (card) card.scrollTop = 0;
+  }
+
+  function galleryImages() {
+    return state.galleryItem ? itemImages(state.galleryItem) : [];
+  }
+
+  function renderGallery() {
+    var dialog = document.getElementById("gallery-dialog");
+    var item = state.galleryItem;
+    if (!dialog || !item) return;
+    var images = galleryImages();
+    var index = state.galleryIndex;
+    if (index < 0) index = 0;
+    if (index >= images.length) index = Math.max(0, images.length - 1);
+    state.galleryIndex = index;
+    var card = dialog.querySelector(".gallery-card");
+    if (card) card.scrollTop = 0;
+    var alt = item.alt && String(item.alt).trim() ? item.alt : item.title;
+    var stage = dialog.querySelector("[data-gallery-image]");
+    if (stage) {
+      stage.src = images[index] || "";
+      stage.alt = alt + (images.length > 1 ? " (" + (index + 1) + " of " + images.length + ")" : "");
+    }
+    var counter = dialog.querySelector("[data-gallery-counter]");
+    if (counter) counter.textContent = images.length ? (index + 1) + " / " + images.length : "0 / 0";
+    var thumbs = dialog.querySelector("[data-gallery-thumbs]");
+    if (thumbs) {
+      thumbs.innerHTML = images.map(function (src, i) {
+        return '<button class="gallery-thumb' + (i === index ? " is-active" : "") + '" type="button" data-gallery-index="' + i + '" aria-label="Show photo ' + (i + 1) + '" aria-pressed="' + (i === index) + '"><img src="' + esc(src) + '" alt=""></button>';
+      }).join("");
+      thumbs.hidden = images.length < 2;
+    }
+    dialog.querySelectorAll("[data-gallery-prev], [data-gallery-next]").forEach(function (btn) {
+      btn.hidden = images.length < 2;
+    });
+    dialog.querySelector("[data-gallery-title]").textContent = item.title;
+    dialog.querySelector("[data-gallery-price]").innerHTML = priceHtml(item);
+    dialog.querySelector("[data-gallery-condition]").innerHTML = conditionHtml(item);
+    dialog.querySelector("[data-gallery-description]").textContent = item.description || "";
+    dialog.querySelector("[data-gallery-pickup]").textContent = item.pickup || "";
+    var ship = dialog.querySelector("[data-gallery-fulfillment]");
+    if (ship) {
+      ship.textContent = fulfillmentText(item);
+      ship.className = "fulfillment-line " + (item.shippingAvailable === true ? "is-shippable" : "is-pickup-only");
+    }
+    var canCheckout = !!(stripePaymentLink(item) || (item.price != null && isFinite(Number(item.price))));
+    var buy = dialog.querySelector("[data-gallery-buy]");
+    if (buy) buy.hidden = !canCheckout;
+    var reserve = dialog.querySelector("[data-gallery-reserve]");
+    if (reserve) {
+      reserve.setAttribute("data-id", item.id);
+      reserve.className = canCheckout ? "btn btn-ghost btn-sm btn-block" : "btn btn-primary btn-sm btn-block";
+    }
+    renderGalleryView(dialog, item);
+  }
+
+  function ensureModelViewer() {
+    if (window.customElements && customElements.get("model-viewer")) return Promise.resolve();
+    if (state.modelViewerPromise) return state.modelViewerPromise;
+    state.modelViewerPromise = new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.type = "module";
+      script.src = "https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js";
+      script.onload = function () { resolve(); };
+      script.onerror = function () { reject(new Error("model-viewer")); };
+      document.head.appendChild(script);
+    });
+    return state.modelViewerPromise;
+  }
+
+  function renderSpinViewer(container, item) {
+    if (!container) return;
+    var model = modelPath(item);
+    var frames = spinFrames(item);
+    var poster = localAsset(item.image) || "";
+    if (model) {
+      container.innerHTML = '<p class="spin-hint">Loading 3D view…</p>';
+      ensureModelViewer().then(function () {
+        if (state.galleryItem !== item || state.galleryView !== "spin") return;
+        container.innerHTML = '<model-viewer src="' + esc(model) + '" poster="' + esc(poster) + '" camera-controls auto-rotate touch-action="pan-y" alt="' + esc(item.title) + '"></model-viewer><p class="spin-hint">Drag to rotate the 3D model.</p>';
+      }).catch(function () {
+        container.innerHTML = (poster ? '<img src="' + esc(poster) + '" alt="' + esc(item.title) + '">' : "") + '<p class="spin-hint">The 3D view could not be loaded. The listing photo is shown instead.</p>';
+      });
+      return;
+    }
+    if (frames.length < 2) {
+      container.innerHTML = "";
+      return;
+    }
+    if (state.spinIndex < 0 || state.spinIndex >= frames.length) state.spinIndex = 0;
+    container.innerHTML = '<img data-spin-frame src="' + esc(frames[state.spinIndex]) + '" alt="' + esc(item.title) + ' 360 view"><p class="spin-hint">Drag left or right to spin. Frame ' + (state.spinIndex + 1) + " / " + frames.length + "</p>";
+    var img = container.querySelector("[data-spin-frame]");
+    var startX = null;
+    var startIndex = 0;
+    function showFrame(index) {
+      state.spinIndex = (index + frames.length) % frames.length;
+      if (img) img.src = frames[state.spinIndex];
+      var hint = container.querySelector(".spin-hint");
+      if (hint) hint.textContent = "Drag left or right to spin. Frame " + (state.spinIndex + 1) + " / " + frames.length;
+    }
+    if (!img) return;
+    img.addEventListener("pointerdown", function (event) {
+      startX = event.clientX;
+      startIndex = state.spinIndex;
+      img.setPointerCapture(event.pointerId);
+    });
+    img.addEventListener("pointermove", function (event) {
+      if (startX == null) return;
+      var step = Math.round((startX - event.clientX) / 12);
+      showFrame(startIndex + step);
+    });
+    img.addEventListener("pointerup", function () { startX = null; });
+    img.addEventListener("pointercancel", function () { startX = null; });
+  }
+
+  function renderGalleryView(dialog, item) {
+    var tabs = dialog.querySelector("[data-gallery-tabs]");
+    var photos = dialog.querySelector("[data-gallery-photos]");
+    var spin = dialog.querySelector("[data-gallery-spin]");
+    var canSpin = hasSpinView(item);
+    if (!canSpin) state.galleryView = "photos";
+    if (tabs) {
+      tabs.hidden = !canSpin;
+      tabs.querySelectorAll("[data-gallery-view]").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-gallery-view") === state.galleryView ? "true" : "false");
+      });
+    }
+    if (photos) photos.hidden = state.galleryView !== "photos";
+    if (spin) {
+      spin.hidden = state.galleryView !== "spin";
+      if (state.galleryView === "spin") renderSpinViewer(spin, item);
+      else spin.innerHTML = "";
+    }
+  }
+
+  function openGallery(item) {
+    var dialog = document.getElementById("gallery-dialog");
+    if (!dialog || !item) return;
+    state.galleryItem = item;
+    state.galleryIndex = 0;
+    state.galleryView = "photos";
+    state.spinIndex = 0;
+    renderGallery();
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    var card = dialog.querySelector(".gallery-card");
+    if (card) card.scrollTop = 0;
+  }
+
+  function closeGallery() {
+    var dialog = document.getElementById("gallery-dialog");
+    if (dialog && dialog.open) dialog.close();
+    state.galleryItem = null;
+    state.galleryIndex = 0;
+    state.galleryView = "photos";
+    state.spinIndex = 0;
+  }
+
+  function stepGallery(delta) {
+    var images = galleryImages();
+    if (images.length < 2) return;
+    state.galleryIndex = (state.galleryIndex + delta + images.length) % images.length;
+    renderGallery();
+  }
+
+  function bindGallery() {
+    if (state.galleryBound) return;
+    var dialog = document.getElementById("gallery-dialog");
+    if (!dialog) return;
+    state.galleryBound = true;
+    dialog.querySelectorAll("[data-close-gallery]").forEach(function (btn) {
+      btn.addEventListener("click", function () { closeGallery(); });
+    });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) closeGallery();
+      var thumb = event.target.closest("[data-gallery-index]");
+      if (thumb) {
+        state.galleryIndex = Number(thumb.getAttribute("data-gallery-index")) || 0;
+        renderGallery();
+      }
+    });
+    var prev = dialog.querySelector("[data-gallery-prev]");
+    var next = dialog.querySelector("[data-gallery-next]");
+    if (prev) prev.addEventListener("click", function () { stepGallery(-1); });
+    if (next) next.addEventListener("click", function () { stepGallery(1); });
+    var buy = dialog.querySelector("[data-gallery-buy]");
+    if (buy) {
+      buy.addEventListener("click", function () {
+        var item = state.galleryItem;
+        closeGallery();
+        openCheckout(item);
+      });
+    }
+    var reserve = dialog.querySelector("[data-gallery-reserve]");
+    if (reserve) {
+      reserve.addEventListener("click", function () {
+        var item = state.galleryItem;
+        closeGallery();
+        openReserve(item);
+      });
+    }
+    dialog.querySelectorAll("[data-gallery-view]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.galleryView = btn.getAttribute("data-gallery-view") === "spin" ? "spin" : "photos";
+        renderGallery();
+      });
+    });
+    var stage = dialog.querySelector("[data-gallery-stage]");
+    var touchX = null;
+    if (stage) {
+      stage.addEventListener("touchstart", function (event) {
+        touchX = event.changedTouches[0] ? event.changedTouches[0].clientX : null;
+      }, { passive: true });
+      stage.addEventListener("touchend", function (event) {
+        if (touchX == null || !event.changedTouches[0]) return;
+        var dx = event.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) < 40) return;
+        stepGallery(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+    document.addEventListener("keydown", function (event) {
+      if (!dialog.open) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepGallery(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepGallery(1);
+      } else if (event.key === "Escape") {
+        closeGallery();
+      }
+    });
+    dialog.addEventListener("close", function () {
+      state.galleryItem = null;
+      state.galleryIndex = 0;
+      state.galleryView = "photos";
+      state.spinIndex = 0;
+    });
+  }
+
+  function checkoutSelection() {
+    var dialog = document.getElementById("checkout-dialog");
+    var fulfillment = "pickup";
+    var method = "stripe";
+    if (dialog) {
+      fulfillment = (dialog.querySelector('input[name="checkout-fulfillment"]:checked') || {}).value || "pickup";
+      method = (dialog.querySelector('input[name="checkout-payment"]:checked') || {}).value || "stripe";
+    }
+    if (method === "cash") fulfillment = "pickup";
+    return { fulfillment: fulfillment, method: method };
+  }
+
+  function venmoPayUrl(item, total) {
+    var handle = String((state.brand && state.brand.venmoHandle) || "").trim().replace(/^@/, "");
+    if (!handle) return "";
+    var note = "O.G.Products: " + (item && item.title ? item.title : "item");
+    return "https://venmo.com/" + encodeURIComponent(handle) + "?txn=pay&amount=" + encodeURIComponent(Number(total).toFixed(2)) + "&note=" + encodeURIComponent(note);
+  }
+
+  function renderCheckout() {
+    var dialog = document.getElementById("checkout-dialog");
+    var item = state.checkoutItem;
+    if (!dialog || !item) return;
+    var selected = checkoutSelection();
+    var cashInput = dialog.querySelector('input[name="checkout-payment"][value="cash"]');
+    var fedexChoice = dialog.querySelector("[data-checkout-fedex]");
+    var fedexInput = dialog.querySelector('input[name="checkout-fulfillment"][value="fedex"]');
+    var pickupInput = dialog.querySelector('input[name="checkout-fulfillment"][value="pickup"]');
+    var canShip = item.shippingAvailable === true;
+    if (fedexChoice) fedexChoice.hidden = !canShip;
+    if (fedexInput) fedexInput.disabled = !canShip || selected.method === "cash";
+    if (selected.method === "cash" && pickupInput) pickupInput.checked = true;
+    if (!canShip && pickupInput) pickupInput.checked = true;
+    selected = checkoutSelection();
+    var totals = checkoutTotals(item, selected.fulfillment, selected.method);
+    dialog.querySelector("[data-checkout-title]").textContent = item.title;
+    dialog.querySelector("[data-checkout-listed]").textContent = listedPrice(item);
+    dialog.querySelector("[data-break-item]").textContent = moneyExact(totals.item);
+    var shipLabel = dialog.querySelector("[data-break-ship-label]");
+    if (shipLabel) shipLabel.textContent = selected.fulfillment === "fedex" ? "Shipping (FedEx Ground)" : "Shipping (Free Local Pickup)";
+    dialog.querySelector("[data-break-ship]").textContent = moneyExact(totals.shipping);
+    var feeEl = dialog.querySelector("[data-break-fee]");
+    if (feeEl) {
+      feeEl.textContent = selected.method === "stripe" ? moneyExact(totals.fee) : "$0.00";
+    }
+    dialog.querySelector("[data-break-tax]").textContent = "$0.00";
+    dialog.querySelector("[data-break-total]").textContent = moneyExact(totals.total);
+
+    var detail = dialog.querySelector("[data-checkout-pay-detail]");
+    var stripeBtn = dialog.querySelector("[data-checkout-stripe]");
+    var reserveBtn = dialog.querySelector("[data-checkout-reserve]");
+    var buyUrl = stripePaymentLink(item);
+    if (detail) {
+      if (selected.method === "stripe") {
+        detail.innerHTML = "Card and Apple Pay continue to Stripe Checkout. The listed price stays " + esc(listedPrice(item)) + ", and the online processing fee is shown above.";
+      } else if (selected.method === "cash") {
+        detail.innerHTML = "Cash at pickup has a $0.00 processing fee. Continue to reserve the item for local Salt Lake Valley pickup.";
+      } else if (selected.method === "venmo") {
+        var venmoUrl = venmoPayUrl(item, totals.total);
+        detail.innerHTML = venmoUrl
+          ? 'Pay with Venmo: <a href="' + esc(venmoUrl) + '" target="_blank" rel="noopener noreferrer">Open Venmo for ' + esc(moneyExact(totals.total)) + "</a>. You can also reserve the item if you want O.G.Products to confirm first."
+          : "Venmo handle is not posted yet. Reserve this item with payment method Venmo and O.G.Products will send the Venmo handle.";
+      } else {
+        var zelle = String((state.brand && state.brand.zelleContact) || "").trim();
+        detail.innerHTML = zelle
+          ? "Send " + esc(moneyExact(totals.total)) + " with Zelle to " + esc(zelle) + ". You can also reserve the item if you want O.G.Products to confirm first."
+          : "Zelle details are not posted yet. Reserve this item with payment method Zelle and O.G.Products will send the Zelle contact and exact total.";
+      }
+    }
+    if (stripeBtn) {
+      var showStripe = selected.method === "stripe" && !!buyUrl;
+      stripeBtn.hidden = !showStripe;
+      if (showStripe) stripeBtn.href = buyUrl;
+      else stripeBtn.removeAttribute("href");
+    }
+    if (reserveBtn) {
+      reserveBtn.hidden = selected.method === "stripe" && !!buyUrl;
+      reserveBtn.textContent = selected.method === "stripe" ? "Reserve / Ask About Item" : "Reserve with " + paymentLabel(selected.method);
+    }
+    if (cashInput) cashInput.disabled = false;
+  }
+
+  function openCheckout(item) {
+    var dialog = document.getElementById("checkout-dialog");
+    if (!dialog || !item) return;
+    state.checkoutItem = item;
+    var stripeInput = dialog.querySelector('input[name="checkout-payment"][value="stripe"]');
+    var pickupInput = dialog.querySelector('input[name="checkout-fulfillment"][value="pickup"]');
+    if (stripeInput) stripeInput.checked = true;
+    if (pickupInput) pickupInput.checked = true;
+    renderCheckout();
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    var card = dialog.querySelector(".checkout-card");
+    if (card) card.scrollTop = 0;
+  }
+
+  function closeCheckout() {
+    var dialog = document.getElementById("checkout-dialog");
+    if (dialog && dialog.open) dialog.close();
+    state.checkoutItem = null;
+  }
+
+  function bindCheckout() {
+    if (state.checkoutBound) return;
+    var dialog = document.getElementById("checkout-dialog");
+    if (!dialog) return;
+    state.checkoutBound = true;
+    dialog.querySelectorAll("[data-close-checkout]").forEach(function (btn) {
+      btn.addEventListener("click", function () { closeCheckout(); });
+    });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) closeCheckout();
+    });
+    dialog.addEventListener("change", function (event) {
+      if (!event.target) return;
+      if (event.target.name === "checkout-payment" || event.target.name === "checkout-fulfillment") renderCheckout();
+    });
+    var reserveBtn = dialog.querySelector("[data-checkout-reserve]");
+    if (reserveBtn) {
+      reserveBtn.addEventListener("click", function () {
+        var item = state.checkoutItem;
+        var selected = checkoutSelection();
+        closeCheckout();
+        openReserve(item, paymentLabel(selected.method));
+        var form = document.getElementById("reserve-form");
+        if (form && selected.fulfillment === "fedex") {
+          var fedexInput = form.querySelector('input[name="fulfillment"][value="fedex"]');
+          if (fedexInput && !fedexInput.disabled) {
+            fedexInput.checked = true;
+            syncReserveFields();
+          }
+        }
+      });
+    }
+    dialog.addEventListener("close", function () {
+      state.checkoutItem = null;
+    });
   }
 
   function bindCatalog() {
@@ -378,6 +853,18 @@
     var grid = document.getElementById("catalog-grid");
     if (grid) {
       grid.addEventListener("click", function (event) {
+        var galleryBtn = event.target.closest(".gallery-open");
+        if (galleryBtn) {
+          var galleryItem = state.items.find(function (entry) { return entry.id === galleryBtn.getAttribute("data-id"); });
+          openGallery(galleryItem);
+          return;
+        }
+        var checkoutBtn = event.target.closest(".checkout-btn");
+        if (checkoutBtn) {
+          var checkoutItem = state.items.find(function (entry) { return entry.id === checkoutBtn.getAttribute("data-id"); });
+          openCheckout(checkoutItem);
+          return;
+        }
         var btn = event.target.closest(".reserve-btn");
         if (!btn) return;
         var item = state.items.find(function (entry) { return entry.id === btn.getAttribute("data-id"); });
@@ -419,7 +906,8 @@
           shipCity: reserveForm.shipCity.value.trim(),
           shipState: reserveForm.shipState.value.trim(),
           shipZip: reserveForm.shipZip.value.trim(),
-          message: reserveForm.message.value.trim()
+          message: reserveForm.message.value.trim(),
+          paymentMethod: reserveForm.paymentMethod ? reserveForm.paymentMethod.value : "Ask / Other"
         };
         var href = mailtoFor(item, inquiry);
         reserveForm.setAttribute("data-last-mailto", href);
@@ -526,6 +1014,8 @@
     if (loading) loading.hidden = true;
     if (document.getElementById("catalog-grid")) {
       bindCatalog();
+      bindGallery();
+      bindCheckout();
       renderCatalog();
     }
   }

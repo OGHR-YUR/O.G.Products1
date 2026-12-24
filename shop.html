@@ -102,6 +102,42 @@
     </div>
   </div>
 </footer>
+<dialog class="modal gallery-modal" id="gallery-dialog" aria-labelledby="gallery-heading">
+  <div class="modal-card gallery-card">
+    <button class="modal-close" type="button" data-close-gallery aria-label="Close">×</button>
+    <span class="eyebrow">Product details</span>
+    <div class="gallery-view-tabs" data-gallery-tabs hidden>
+      <button type="button" data-gallery-view="photos" aria-pressed="true">Photos</button>
+      <button type="button" data-gallery-view="spin" aria-pressed="false">3D / 360° View</button>
+    </div>
+    <div class="gallery-layout">
+      <div>
+        <div data-gallery-photos>
+        <div class="gallery-stage" data-gallery-stage>
+          <img data-gallery-image alt="">
+          <button class="gallery-nav prev" type="button" data-gallery-prev aria-label="Previous photo">‹</button>
+          <button class="gallery-nav next" type="button" data-gallery-next aria-label="Next photo">›</button>
+          <div class="gallery-counter" data-gallery-counter>1 / 1</div>
+        </div>
+        <div class="gallery-thumbs" data-gallery-thumbs></div>
+        </div>
+        <div class="gallery-spin" data-gallery-spin hidden></div>
+      </div>
+      <div class="gallery-details">
+        <h2 id="gallery-heading" data-gallery-title></h2>
+        <div data-gallery-price></div>
+        <div data-gallery-condition></div>
+        <p data-gallery-description></p>
+        <div class="pickup-line" data-gallery-pickup></div>
+        <div class="fulfillment-line" data-gallery-fulfillment></div>
+        <div class="gallery-actions">
+          <button class="btn btn-stripe btn-sm btn-block" type="button" data-gallery-buy>Buy / Checkout</button>
+          <button class="btn btn-ghost btn-sm btn-block" type="button" data-gallery-reserve>Reserve / Ask About Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
 <dialog class="modal" id="reserve-dialog" aria-labelledby="reserve-heading">
   <div class="modal-card">
     <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
@@ -116,6 +152,15 @@
       <div class="field"><label for="reserve-name">Full Name</label><input id="reserve-name" name="fullName" type="text" autocomplete="name" required></div>
       <div class="field"><label for="reserve-email">Email</label><input id="reserve-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="reserve-phone">Phone Number</label><input id="reserve-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div class="field">
+        <label for="reserve-payment">Payment method</label>
+        <select id="reserve-payment" name="paymentMethod">
+          <option value="Ask / Other">Ask / Other</option>
+          <option value="Cash at Pickup">Cash at Pickup</option>
+          <option value="Venmo">Venmo</option>
+          <option value="Zelle">Zelle</option>
+        </select>
+      </div>
       <fieldset class="field fulfillment-choice">
         <legend>Fulfillment</legend>
         <label class="choice"><input type="radio" name="fulfillment" value="pickup" checked> Local Pickup</label>
@@ -140,6 +185,65 @@
       </div>
       <p class="form-status" id="reserve-status" role="status" aria-live="polite"></p>
     </form>
+  </div>
+</dialog>
+<dialog class="modal checkout-modal" id="checkout-dialog" aria-labelledby="checkout-heading">
+  <div class="modal-card checkout-card">
+    <button class="modal-close" type="button" data-close-checkout aria-label="Close">×</button>
+    <span class="eyebrow">Checkout</span>
+    <h2 id="checkout-heading">Buy / Checkout</h2>
+    <p><strong data-checkout-title></strong></p>
+    <p class="muted">Listed price: <span data-checkout-listed></span></p>
+    <div class="order-breakdown" data-checkout-breakdown>
+      <h3>Order breakdown</h3>
+      <div class="breakdown-row"><span>Item Price</span><strong data-break-item></strong></div>
+      <div class="breakdown-row"><span data-break-ship-label>Shipping</span><strong data-break-ship></strong></div>
+      <div class="breakdown-row"><span>Online Checkout Processing Fee (2.9% + $0.30)</span><strong data-break-fee></strong></div>
+      <div class="breakdown-row"><span>Taxes</span><strong data-break-tax>$0.00</strong></div>
+      <div class="breakdown-row is-total"><span>Estimated Total</span><strong data-break-total></strong></div>
+    </div>
+    <fieldset class="field fulfillment-choice">
+      <legend>Fulfillment</legend>
+      <label class="choice"><input type="radio" name="checkout-fulfillment" value="pickup" checked> Free Local Pickup</label>
+      <label class="choice" data-checkout-fedex hidden><input type="radio" name="checkout-fulfillment" value="fedex"> FedEx Ground</label>
+    </fieldset>
+    <fieldset class="field payment-choice">
+      <legend>Payment method</legend>
+      <label class="pay-option">
+        <input type="radio" name="checkout-payment" value="stripe" checked>
+        <span>
+          <strong>Card / Apple Pay (Stripe)</strong>
+          <small>Apple Pay and cards are supported automatically via Stripe Checkout. This option adds the Online Checkout Processing Fee (2.9% + $0.30).</small>
+        </span>
+      </label>
+      <label class="pay-option">
+        <input type="radio" name="checkout-payment" value="cash">
+        <span>
+          <strong>Cash at Pickup ($0 fee)</strong>
+          <small>Available for local Salt Lake Valley pickup. Processing fee $0.00.</small>
+        </span>
+      </label>
+      <label class="pay-option">
+        <input type="radio" name="checkout-payment" value="venmo">
+        <span>
+          <strong>Venmo ($0 card fee)</strong>
+          <small>No card processing fee. If a Venmo handle is not posted yet, reserve the item and O.G.Products will send it.</small>
+        </span>
+      </label>
+      <label class="pay-option">
+        <input type="radio" name="checkout-payment" value="zelle">
+        <span>
+          <strong>Zelle ($0 fee)</strong>
+          <small>No processing fee. If Zelle details are not posted yet, reserve the item and O.G.Products will send them.</small>
+        </span>
+      </label>
+    </fieldset>
+    <div class="pay-detail" data-checkout-pay-detail></div>
+    <div class="modal-actions">
+      <a class="btn btn-stripe" data-checkout-stripe href="#" target="_blank" rel="noopener noreferrer">Continue to Card / Apple Pay</a>
+      <button class="btn btn-primary" type="button" data-checkout-reserve hidden>Reserve with this payment method</button>
+      <button class="btn btn-ghost" type="button" data-close-checkout>Cancel</button>
+    </div>
   </div>
 </dialog>
 </body>

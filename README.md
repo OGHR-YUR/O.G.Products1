@@ -21,7 +21,7 @@ Plain HTML, CSS, and JavaScript. No build step. The catalog lives in `inventory.
 
 1. Open `inventory.json`.
 2. Copy one existing item object inside `"items"`.
-3. Give it a unique `"id"` and update the title, price, `priceLabel`, `retailPrice`, status, category, condition, pickup, description, links, `stripePaymentLink`, `shippingAvailable`, `fedexShippingPrice`, `weightLbs`, and `dimensionsIn`.
+3. Give it a unique `"id"` and update the title, price, `priceLabel`, `retailPrice`, status, category, condition, pickup, description, links, `stripePaymentLink`, `stripeProcessingFee`, `shippingAvailable`, `fedexShippingPrice`, `weightLbs`, and `dimensionsIn`.
 4. Save the file and commit. The site reads the new item automatically.
 
 Use these status values so the badges and filters stay consistent:
@@ -73,27 +73,52 @@ Leave `fedexShippingPrice`, `weightLbs`, or `dimensionsIn` as `null` until they 
 
 ## Add a Stripe Payment Link
 
-Every item includes `stripePaymentLink`. Paste the live Stripe Payment Link URL into that field when checkout is ready:
+Every item includes `stripePaymentLink` and `stripeProcessingFee`. Keep `price` and `priceLabel` at the regular listed price. Put the fee-inclusive Stripe Payment Link in `stripePaymentLink`, and put that item’s online processing fee in `stripeProcessingFee`:
 
 ```json
+"price": 600,
+"priceLabel": "$600",
+"stripeProcessingFee": 18.23,
 "stripePaymentLink": "https://buy.stripe.com/your-payment-link"
 ```
 
-When the field has a URL, the item card shows a **Buy Now** button that opens Stripe checkout in a new tab. Leave the field empty to hide Buy Now and keep **Reserve / Ask About Item** as the primary button. Do not invent placeholder checkout URLs.
+When an item has a listed price, the card shows **Buy / Checkout**. That opens a live order breakdown and payment-method selector:
+
+- **Card / Apple Pay (Stripe)** adds the `Online Checkout Processing Fee (2.9% + $0.30)` and continues to `stripePaymentLink`. Apple Pay and cards are supported automatically by Stripe Checkout.
+- **Cash at Pickup ($0 fee)** is for local Salt Lake Valley pickup and opens the reservation form with payment method Cash at Pickup.
+- **Venmo ($0 card fee)** and **Zelle ($0 fee)** have no card processing fee.
+
+Leave `stripePaymentLink` empty to hide the Stripe checkout button. Do not invent placeholder checkout URLs.
+
+The breakdown always shows Item Price, Shipping, Online Processing Fee, Taxes (`$0.00`), and Estimated Total. Shipping is `$0.00` for free local pickup, or that item’s FedEx Ground rate when FedEx is selected.
+
+In `brand`, leave these blank until the real handles are ready. Do not invent a Venmo handle or Zelle contact:
+
+```json
+"venmoHandle": "",
+"zelleContact": ""
+```
+
+If `venmoHandle` is set, checkout shows a Venmo pay link for the estimated total. If `zelleContact` is set, checkout shows that contact and the exact total. When either field is blank, the buyer reserves the item and O.G.Products sends the payment details.
 
 Stripe checkout collects the buyer’s name, email, phone number, and shipping address for order and delivery updates.
 
 ## Reserve / Ask About Item
 
-The on-site reservation form requires the buyer’s full name, email, and phone number. If they choose Local Pickup, it also requires a pickup preference. If the item is shippable and they choose FedEx Shipping, it requires a shipping address. The form then opens an email to `ogproductions385@gmail.com` with the item, price, and buyer details filled in.
+The on-site reservation form requires the buyer’s full name, email, and phone number, and records the selected payment method. If they choose Local Pickup, it also requires a pickup preference. If the item is shippable and they choose FedEx Shipping, it requires a shipping address. The form then opens an email to `ogproductions385@gmail.com` with the item, price, payment method, and buyer details filled in.
 
 ## Add a photo
 
 1. Save a local JPEG in `assets/products/`, named after the item id, for example `assets/products/nespresso-creatista-pro.jpg`.
 2. Point the item at that local file. Do not hotlink an outside image URL.
+3. For extra listing photos, save `assets/products/<id>-1.jpg`, `<id>-2.jpg`, and so on, then list every local path in `images`. Keep `image` set to the primary photo.
 
 ```json
 "image": "assets/products/nespresso-creatista-pro.jpg",
+"images": [
+  "assets/products/nespresso-creatista-pro.jpg",
+  "assets/products/nespresso-creatista-pro-1.jpg"
+],
 "alt": "Breville Nespresso Creatista Pro espresso machine in Black Truffle",
 "imageFit": "contain"
 ```
@@ -102,6 +127,31 @@ The on-site reservation form requires the buyer’s full name, email, and phone 
 - Use `"imageFit": "contain"` for white-background product shots, or for tall photos that should not be cropped.
 - Use `"imageFit": "cover"` for full-bleed lifestyle photos.
 - If `image` is missing or empty, the card shows a category-styled placeholder instead.
+- Clicking a card photo or title opens the gallery. Extra photos show a count badge such as `6 photos`.
+
+## Add a 3D model or 360° spin
+
+The gallery stays photo-only until an item has a real 3D file or walk-around frames. Do not invent a 3D model from a single flat photo.
+
+For a local GLB model, save the file under `assets/models/` and set `model3d`:
+
+```json
+"model3d": "assets/models/nespresso-creatista-pro.glb"
+```
+
+The gallery then shows a **Photos** tab and a **3D / 360° View** tab. The 3D tab loads Google’s `<model-viewer>` only for that item, with camera controls, auto-rotate, `touch-action="pan-y"`, and the listing photo as the poster.
+
+For a walk-around photo set instead of a GLB, list sequential local frames:
+
+```json
+"spin360Frames": [
+  "assets/products/nespresso-creatista-pro-spin-01.jpg",
+  "assets/products/nespresso-creatista-pro-spin-02.jpg",
+  "assets/products/nespresso-creatista-pro-spin-03.jpg"
+]
+```
+
+Use at least two real frames. The 360° tab lets the buyer drag left or right to spin. If both `model3d` and `spin360Frames` are present, the GLB viewer is used.
 
 ## Preview locally
 
