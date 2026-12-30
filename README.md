@@ -70,9 +70,13 @@ Every item includes:
 - `weightLbs` is the packed weight in pounds. `dimensionsIn` is the box size in inches, written as `LxWxH`.
 - Set `fedexShippingPrice` from that item’s own FedEx Ground quote. Do not reuse one flat rate for every item.
 - `shippingAvailable: true` with a price shows `+ $28.99 FedEx Ground · Free Local Pickup`.
-- `shippingAvailable: false` shows `Local Pickup Only — Salt Lake Valley`. Use this for oversized items such as the acrylic tub, 60x40 mirror, and 65-inch bed cover.
+- `shippingAvailable: false` shows `Local Pickup Only — Salt Lake Valley`. Use this for items 70 lbs and over and for oversized items such as the acrylic tub, 60x40 mirror, and 65-inch bed cover.
 
-Leave `fedexShippingPrice`, `weightLbs`, or `dimensionsIn` as `null` until they are known. Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays that item’s FedEx Ground rate.
+Leave `fedexShippingPrice`, `weightLbs`, or `dimensionsIn` as `null` until they are known. Local pickup is free in the Salt Lake Valley.
+
+Standard FedEx shipping is available on eligible items under 70 lbs (buyer pays the item's FedEx Ground rate). Items 70 lbs and over are local in-person pickup in the Salt Lake Valley by default; custom shipping can be arranged by request if the buyer covers the full carrier shipping quote.
+
+On local-pickup-only Checkout and Reserve, Free Local Pickup stays the default, and the listing shows: `Local pickup by default (70 lbs+ / oversized). Need shipping? Contact us for a custom buyer-paid carrier quote.`
 
 ## Add a Stripe Payment Link
 

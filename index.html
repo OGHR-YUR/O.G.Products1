@@ -97,7 +97,8 @@
           <h2 id="pickup-title">How Pickup &amp; Checkout Works</h2>
         </div>
       </div>
-      <p class="muted">Buy / Checkout shows the listed price, shipping, taxes, and payment method before you pay. Card and Apple Pay go through Stripe and add the online processing fee. Cash at pickup, Venmo, and Zelle have no card fee. Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays that item’s FedEx Ground rate.</p>
+      <p class="muted">Buy / Checkout shows the listed price, shipping, taxes, and payment method before you pay. Card and Apple Pay go through Stripe and add the online processing fee. Cash at pickup, Venmo, and Zelle have no card fee. Local pickup is free in the Salt Lake Valley.</p>
+      <p class="muted" data-shipping-policy>Standard FedEx shipping is available on eligible items under 70 lbs (buyer pays the item's FedEx Ground rate). Items 70 lbs and over are local in-person pickup in the Salt Lake Valley by default; custom shipping can be arranged by request if the buyer covers the full carrier shipping quote.</p>
       <p class="muted" data-pickup-note>Local pickup in the Salt Lake Valley (Salt Lake City / Midvale / Kearns). Message or reserve an item to arrange pickup or ask about shipping.</p>
       <div class="grid grid-3">
         <div class="feature">
@@ -113,7 +114,7 @@
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h13v10H3z"/><path d="M16 10h4l1 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>
           <h3>FedEx, buyer pays</h3>
-          <p>If an item is marked shippable, the card shows that item’s own FedEx Ground rate. The buyer pays that rate. Oversized pieces stay local pickup only.</p>
+          <p>Standard FedEx shipping is available on eligible items under 70 lbs. The card shows that item’s own FedEx Ground rate, and the buyer pays that rate. Items 70 lbs and over, and other oversized pieces, are local pickup by default.</p>
         </div>
       </div>
     </div>
@@ -205,7 +206,8 @@
     <p><strong data-reserve-title></strong></p>
     <p class="muted">Price: <span data-reserve-price></span> · Status: <span data-reserve-status></span> · Condition: <span data-reserve-condition></span></p>
     <p class="muted" data-reserve-fulfillment></p>
-    <p data-reserve-policy>Local pickup is free in the Salt Lake Valley. For shipped items, the buyer pays that item’s FedEx Ground rate, added at Stripe checkout or quoted by ZIP code.</p>
+    <p data-reserve-policy>Local pickup is free in the Salt Lake Valley. Standard FedEx shipping is available on eligible items under 70 lbs (buyer pays the item's FedEx Ground rate).</p>
+    <p class="notice" data-reserve-pickup-note hidden>Local pickup by default (70 lbs+ / oversized). Need shipping? Contact us for a custom buyer-paid carrier quote.</p>
     <p class="notice">Stripe checkout also collects the buyer’s name, email, phone number, and shipping address for order and delivery updates.</p>
     <form class="form reserve-form" id="reserve-form">
       <div class="field"><label for="reserve-name">Full Name</label><input id="reserve-name" name="fullName" type="text" autocomplete="name" required></div>
@@ -266,6 +268,7 @@
       <label class="choice"><input type="radio" name="checkout-fulfillment" value="pickup" checked> Free Local Pickup</label>
       <label class="choice" data-checkout-fedex hidden><input type="radio" name="checkout-fulfillment" value="fedex"> FedEx Ground</label>
     </fieldset>
+    <p class="notice" data-checkout-pickup-note hidden>Local pickup by default (70 lbs+ / oversized). Need shipping? Contact us for a custom buyer-paid carrier quote.</p>
     <fieldset class="field payment-choice">
       <legend>Payment method</legend>
       <label class="pay-option">

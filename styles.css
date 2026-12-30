@@ -56,6 +56,16 @@ h2 { font-size: clamp(1.7rem, 4.5vw, 2.7rem); }
 h3 { font-size: 1.15rem; }
 p { margin: 0 0 1em; }
 .muted { color: var(--muted); }
+.notice {
+  margin: .75rem 0 0;
+  padding: .7rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #171b12;
+  color: var(--muted);
+  font-size: .92rem;
+}
+.page-hero .muted { max-width: 62ch; }
 .accent { color: var(--accent); }
 .eyebrow {
   display: inline-block;
@@ -568,6 +578,7 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
   background: radial-gradient(50% 80% at 90% 0, rgba(215, 255, 58, .12), transparent 60%);
 }
 .page-hero p { color: var(--muted); max-width: 58ch; font-size: 1.1rem; margin: 0; }
+.page-hero p + p { margin-top: .85rem; }
 .prose { max-width: 68ch; }
 .prose p { color: #d7dccb; font-size: 1.05rem; }
 
@@ -887,6 +898,7 @@ input:focus, select:focus, textarea:focus {
 }
 .checkout-card .fulfillment-choice,
 .checkout-card .payment-choice { margin-top: .8rem; }
+.checkout-card [data-checkout-pickup-note] { margin-top: .8rem; }
 .order-breakdown h3 { font-size: .95rem; margin-bottom: .55rem; }
 .breakdown-row {
   display: flex;

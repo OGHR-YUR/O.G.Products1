@@ -434,11 +434,14 @@
     var fulfillment = dialog.querySelector("[data-reserve-fulfillment]");
     if (fulfillment) fulfillment.textContent = fulfillmentText(item);
     var policy = dialog.querySelector("[data-reserve-policy]");
+    var pickupNote = dialog.querySelector("[data-reserve-pickup-note]");
+    var canShipItem = item.shippingAvailable === true;
     if (policy) {
-      policy.textContent = item.shippingAvailable === true
-        ? "Local pickup is free in the Salt Lake Valley. If you choose FedEx Ground, you pay this item’s shipping rate" + (item.fedexShippingPrice != null && isFinite(Number(item.fedexShippingPrice)) ? " of " + money(item.fedexShippingPrice) : "") + "."
-        : "This item is local pickup only in the Salt Lake Valley. Local pickup is free.";
+      policy.textContent = canShipItem
+        ? "Local pickup is free in the Salt Lake Valley. Standard FedEx shipping is available on this eligible item under 70 lbs. If you choose FedEx Ground, you pay this item’s shipping rate" + (item.fedexShippingPrice != null && isFinite(Number(item.fedexShippingPrice)) ? " of " + money(item.fedexShippingPrice) : "") + "."
+        : "Local pickup is free in the Salt Lake Valley.";
     }
+    if (pickupNote) pickupNote.hidden = canShipItem;
     if (form) {
       form.reset();
       var fedexChoice = form.querySelector("[data-fedex-choice]");
@@ -731,6 +734,8 @@
     if (fedexInput) fedexInput.disabled = !canShip || selected.method === "cash";
     if (selected.method === "cash" && pickupInput) pickupInput.checked = true;
     if (!canShip && pickupInput) pickupInput.checked = true;
+    var pickupNote = dialog.querySelector("[data-checkout-pickup-note]");
+    if (pickupNote) pickupNote.hidden = canShip;
     selected = checkoutSelection();
     var totals = checkoutTotals(item, selected.fulfillment, selected.method);
     dialog.querySelector("[data-checkout-title]").textContent = item.title;
