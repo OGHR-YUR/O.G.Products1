@@ -242,7 +242,11 @@
       "condition": "Open Box — Minor Cosmetic Wear (Power Cord Included)",
       "pickup": "Local pickup — Salt Lake City, UT",
       "description": "Compact Bose Bass Module 500 wireless subwoofer (power cord included). Available for local pickup in Salt Lake City or FedEx Ground shipping.",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/marketplace/item/2483354502191917/",
+        "ksl": "https://classifieds.ksl.com/listing/82735193",
+        "offerup": "https://offerup.com/item/detail/771172c1-cbf4-3afc-9cab-815916d591f0"
+      },
       "stripePaymentLink": "https://buy.stripe.com/6oUcN71tR2PFdYVce55Vu0m",
       "retailPrice": 549,
       "shippingAvailable": true,
@@ -253,7 +257,12 @@
       "alt": "Black Bose Bass Module 500 wireless subwoofer",
       "imageFit": "contain",
       "images": [
-        "assets/products/bose-bass-module-500.jpg"
+        "assets/products/bose-bass-module-500.jpg",
+        "assets/products/bose-bass-module-500-1.jpg",
+        "assets/products/bose-bass-module-500-2.jpg",
+        "assets/products/bose-bass-module-500-3.jpg",
+        "assets/products/bose-bass-module-500-4.jpg",
+        "assets/products/bose-bass-module-500-5.jpg"
       ],
       "stripeProcessingFee": 7.78
     }
